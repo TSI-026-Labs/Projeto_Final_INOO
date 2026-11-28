@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-27
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-11-27
 ---
 
@@ -23,3 +23,6 @@ não precisa gerar de novo.**
 - O ponto 3 da sua revisão do #82 (o #79 no corpo do PR) já foi corrigido.
 
 ## Resposta
+
+**2026-11-28, Murilo:** concluído. A rotina agendada das 00:13 UTC de 28/11 (`s-202611280013`) gravou o #85 no
+quadro, já mergeado. O PDF chegou à minha branch no `git pull origin dev` de hoje.

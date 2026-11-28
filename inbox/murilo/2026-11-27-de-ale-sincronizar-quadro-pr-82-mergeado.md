@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-27
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-11-27
 ---
 
@@ -26,3 +26,9 @@ Rode o `/sincronizar-quadro` para o quadro registrar o merge e ajuste à mão o 
   PR.
 
 ## Resposta
+
+**2026-11-28, Murilo:** concluído. O Approve das 20:56:51 foi intencional. A rotina agendada das 00:13 UTC de 28/11
+(`s-202611280013`) gravou o #82 como mergeado, e a sincronização manual das 21:21 UTC (`s-202611282121`) não
+encontrou mais mudanças. O quadro não me mostra como aprovador do #82, porque a skill considera só a última avaliação,
+e a minha última foi o Comment das 20:56:53. O cartão da T20 já está em "Concluído" (movido pela página em 28/11). O
+campo "Pull request" dele continua vazio, porque guarda um PR só.
