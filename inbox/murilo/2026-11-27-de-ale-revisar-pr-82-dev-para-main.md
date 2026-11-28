@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-27
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-11-27
 ---
 
@@ -22,3 +22,7 @@ Etapa 1 (seções 1 a 8, já com o #77). Revise e, se estiver certo, aprove.
 - O #79 (skill `/padrao-codigo`, pacotes e MVC) continua aberto para a `dev` e não está no #82.
 
 ## Resposta
+
+**2026-11-28, Murilo:** concluído. Aprovei o #82 no GitHub em 27/11 às 20:56 UTC, e o Alexandre o mergeou na `main`
+às 21:00 UTC (merge `b4703a4`), com a entrega da Etapa 1. A resposta da Liliane na revisão cruzada continua pendente
+no recado `inbox/grupo/2026-11-27-de-murilo-revisao-cruzada-etapa-1.md`.
