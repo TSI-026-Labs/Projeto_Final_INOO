@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-11-30
 tipo: tarefa
-status: aceito
+status: concluido
 prazo: 2026-12-01
 ---
 
@@ -65,3 +65,12 @@ erro e sem saída.
   `LogiTech/test/testes` como diz o Documento 8.1) e marcar o item de memória do checklist do PR.
 
 Com a correção, eu aprovo e te aviso do merge para o `/sincronizar-quadro`.
+
+**2026-11-30, Alexandre:** concluído. Aprovei o PR #90 depois das correções do commit `ad7117c`.
+- **`executar.cmd`:** testado de fora da pasta `LogiTech` com caminho relativo, caminho absoluto e sem argumento (exit
+  0), e com arquivo inexistente (exit 1).
+- **Code Runner:** `code-runner.runInTerminal` conferido no `.vscode/settings.json`. O botão no VS Code ainda não foi
+  testado; vale conferir na T22.
+- **Pendente, sem impedir o merge:** marcar o item de memória do checklist do PR.
+
+Falta o merge. Depois dele, aviso você para rodar o `/sincronizar-quadro`.
