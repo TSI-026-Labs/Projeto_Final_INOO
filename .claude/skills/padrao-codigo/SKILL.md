@@ -223,7 +223,7 @@ O código dos slides é didático. Nestes pontos, o LogiTech **não** segue o sl
 | setter que valida e imprime "Nome invalido" (aula 3, aula 6) | o domínio **não imprime nem lê**: devolve `boolean` ou o motivo da rejeição; só a camada de saída escreve e só a de entrada lê `System.in` | núcleo de cálculo não lê dados; relatório separado (bug 10) |
 | desconto grava o valor novo por cima (`this.valor -= ...`) | dados de entrada imutáveis; frete, tempo e CO₂ **calculados** a cada pedido | trocar ou simular perfil sem perder o original (bug 21) |
 | regra copiada em cada filha, só o limite muda | regra comum num **único ponto**; a filha só fornece o parâmetro (a sobretaxa de carga pesada vale para todos os modais) | enunciado; cenários 9 e 10 da defesa (bug 5) |
-| "testes" com `main` + `println` (pacote `testes`) | JUnit 5 com asserção em `br.edu.ifsp.logitech.testes`, pasta `LogiTech/test` (Documento 8.1, a confirmar com o professor) | o gabarito é conferido automaticamente (bug 20) |
+| "testes" com `main` + `println` (pacote `testes`) | JUnit 5 com asserção em `br.edu.ifsp.logitech.testes`, pasta `LogiTech/test` (Documento 8.1; professor avisado) | o gabarito é conferido automaticamente (bug 20) |
 | `@FunctionalInterface`, `default` e `static` em interface | não usar sem necessidade | não são necessários ao projeto (`slides/README.md`) |
 | um `main` por roteiro, no pacote `testes` | um único `public class Main` clássico, `public static void main(String[] args)`, em `br.edu.ifsp.logitech`, rodando pelo comando do `COMO_EXECUTAR.md` | enunciado; sem o `main` de instância nem `IO.println` do template do IntelliJ |
 
@@ -237,8 +237,8 @@ O código dos slides é didático. Nestes pontos, o LogiTech **não** segue o sl
   ficam dentro de `try/catch (NumberFormatException e)` na camada de entrada (bug 15); `trim` e padronização dos campos
   uma vez só, na entrada (bug 22).
 - Relatório em uma passagem O(n); acumulador soma com `+=` (bug 1).
-- **Em aberto com o professor** (não usar até a resposta): `final` em método (Documento 2.1.1), `BigDecimal` com
-  `RoundingMode.HALF_UP` (2.1.2) e JUnit (8.1).
+- **Em aberto com o professor** (não usar até a resposta): `final` em método (Documento 2.1.1) e `BigDecimal` com
+  `RoundingMode.HALF_UP` (2.1.2). O JUnit (8.1) já foi avisado ao professor (Murilo, T21).
 
 ## Testes
 
@@ -248,6 +248,22 @@ O código dos slides é didático. Nestes pontos, o LogiTech **não** segue o sl
   da recusa verificado (bug 2).
 - Cada teste cria os próprios objetos e não depende da ordem (bug 19). Nenhum teste só imprime.
 - Texto da saída comparado caractere a caractere com a `String` esperada (bug 11).
+
+**Rodar os testes** (JUnit 5 em `LogiTech/lib/junit-platform-console-standalone-1.14.5.jar`):
+
+- **IntelliJ:** a pasta `test` está marcada como pasta de testes e o JAR está ligado só a ela (`scope="TEST"` no
+  `LogiTech.iml`). Basta clicar com o botão direito em `test` e escolher "Run All Tests".
+- **VS Code:** o `.vscode/settings.json` da raiz põe `src`, `test` e o JAR no projeto. Os testes aparecem no Test
+  Explorer (extensão `vscjava.vscode-java-test`). No VS Code o JUnit fica visível também no `src`, então quem garante
+  que o `src` compila sem ele é o `javac` abaixo.
+- **Terminal** (dentro de `LogiTech/`; no Linux ou no macOS, trocar `;` por `:` no classpath):
+  ```
+  javac -encoding UTF-8 -d out <todos os .java de src>
+  javac -encoding UTF-8 -cp "out;lib/junit-platform-console-standalone-1.14.5.jar" -d out-test <todos os .java de test>
+  java -jar lib/junit-platform-console-standalone-1.14.5.jar execute --class-path "out;out-test" --scan-class-path
+  ```
+  O primeiro `javac`, só do `src` e sem o JAR, confere que o código de produção não depende do JUnit. O `out/` e o
+  `out-test/` estão no `.gitignore`.
 
 ## Conferência antes de entregar o código
 

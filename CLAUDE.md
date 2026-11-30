@@ -141,7 +141,7 @@ resposta continuam no arquivo do recado.
 
 ## Estrutura do repositório
 
-- `LogiTech/` — projeto IntelliJ (JDK 26), código em `LogiTech/src/br/edu/ifsp/logitech/` (MVC) e testes em `LogiTech/test`. `Main.java` ainda é o template do IntelliJ.
+- `LogiTech/` — projeto Java (JDK 26) configurado no IntelliJ (`LogiTech.iml`) e no VS Code (`.vscode/settings.json` na raiz). Código em `LogiTech/src/br/edu/ifsp/logitech/` (MVC, `Main` clássica no pacote base; pastas ainda sem classe guardadas por `.gitkeep`), testes em `LogiTech/test/br/edu/ifsp/logitech/testes/` e JUnit 5 em `LogiTech/lib/` (`junit-platform-console-standalone`, ligado só aos testes no IntelliJ). `LogiTech/executar.cmd` compila e roda a `Main` com pacote (aceita um arquivo de entrada); o botão "Run Code" (Code Runner) do VS Code chama esse script. Configurado no T21.
 - `contexto/` — regras em `.md`, `projeto-exemplo.md` (Livraria das aulas 10–12), `pdfs/` (originais) e `slides/` (um `.md` por aula); somente leitura, salvo correção
 - `memory/` — memória compartilhada das sessões
 - `docs/` — Documento de Projeto, notas do relatório de IA, `COMO_EXECUTAR.md`
