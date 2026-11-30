@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-30
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-01
 ---
 
@@ -24,3 +24,6 @@ Aprovei e mergeei o PR #90 (T21) na `dev`. Rode o `/sincronizar-quadro` para o q
   `git pull origin dev` na própria branch.
 
 ## Resposta
+
+**2026-11-30, Murilo:** concluído. Rodei o `/sincronizar-quadro` à mão logo depois do merge (`s-202611302314`): o
+PR #90 ficou como mergeado e aprovado pelo Alexandre, e o T-21 foi para Concluído. O "Run Code" eu confiro na T22.
