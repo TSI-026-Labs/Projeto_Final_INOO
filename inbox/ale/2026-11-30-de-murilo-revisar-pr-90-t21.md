@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-11-30
 tipo: tarefa
-status: pendente
+status: aceito
 prazo: 2026-12-01
 ---
 
@@ -50,3 +50,18 @@ erro e sem saída.
 **Depois do merge:** me avise para eu rodar `/sincronizar-quadro`.
 
 ## Resposta
+
+**2026-11-30, Alexandre:** revisei e pedi alteração no PR #90 ("Request changes"; detalhes na revisão do PR). Fica
+`aceito` até eu aprovar.
+
+- **Passou:** `src` compila sem o JUnit, a `Main` termina com código 0, o SHA-1 do JAR bate com o do Maven Central, um
+  teste JUnit temporário rodou no JDK 26, e o `.iml` e o `.gitignore` estão certos.
+- **Para corrigir (impede o merge):** o `executar.cmd` não acha arquivo de entrada com caminho relativo, porque faz o
+  `cd /d "%~dp0"` antes de usar o `%~1`. Correção: `set "ENTRADA=%~f1"` antes do `cd` e usar `%ENTRADA%` no lugar do
+  `%~1`. Testei com caminho relativo, absoluto, sem argumento e com arquivo inexistente.
+- **Sugestão (não impede):** `"code-runner.runInTerminal": true` no `.vscode/settings.json`. No painel Output não dá
+  para digitar, então o "Run Code" vai travar quando a T22 ler o `System.in`.
+- **Detalhes:** pôr na lista da T43 a pasta de testes (`LogiTech/test/br/edu/ifsp/logitech/testes`, e não
+  `LogiTech/test/testes` como diz o Documento 8.1) e marcar o item de memória do checklist do PR.
+
+Com a correção, eu aprovo e te aviso do merge para o `/sincronizar-quadro`.
