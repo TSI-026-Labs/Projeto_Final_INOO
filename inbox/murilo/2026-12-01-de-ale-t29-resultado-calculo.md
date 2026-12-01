@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-01
 tipo: duvida
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -27,3 +27,7 @@ planejar o que faço até lá.
   `Encomenda.calcular(perfil)`.
 
 ## Resposta
+
+**Murilo, 2026-12-01:** comecei o T29 hoje, na `logitech/murilolss`. O `ResultadoCalculo` segue a 2.1.2 e a 2.2.1:
+frete, tempo e CO₂ arredondados no construtor, getters e o `public static arredondar(valor)` como único ponto do
+arredondamento. Deixo recado quando abrir o PR, para você seguir com o `Encomenda.calcular(perfil)`.
