@@ -8,7 +8,6 @@ import br.edu.ifsp.logitech.model.transporte.Encomenda;
 // Passos 3 a 6 da 6.1: separa os campos e valida na ordem da RN 6, parando no primeiro motivo.
 // Nenhuma exceção sai daqui: a linha inválida volta como uma LinhaInterpretada com a Rejeicao.
 public class InterpretadorDeLinha {
-    private static final String SEPARADOR = ";";
     private static final int MANTER_CAMPOS_VAZIOS = -1;
     private static final int NUMERO_DE_CAMPOS = 7;
     private static final String PREFIXO_LINHA = "LINHA";
@@ -39,20 +38,24 @@ public class InterpretadorDeLinha {
             return new LinhaInterpretada();
         }
 
+        // O separador ";" só aparece aqui (4.2 e 7.12).
         // O -1 mantém os campos vazios do fim: "...;ECONOMICO;" tem 8 campos.
-        String[] campos = linha.split(SEPARADOR, MANTER_CAMPOS_VAZIOS);
+        String[] campos = linha.split(";", MANTER_CAMPOS_VAZIOS);
         for (int i = 0; i < campos.length; i++) {
             campos[i] = campos[i].trim();
         }
 
         // O ID vale mesmo com o número de campos errado (6.1, passo 4).
+        boolean idInteiro = this.ehInteiro(campos[CAMPO_ID]);
+        int id = 0;
         String identificador = PREFIXO_LINHA + numeroFisico;
-        if (this.ehInteiro(campos[CAMPO_ID])) {
-            identificador = String.valueOf(Integer.parseInt(campos[CAMPO_ID]));
+        if (idInteiro) {
+            id = Integer.parseInt(campos[CAMPO_ID]);
+            identificador = String.valueOf(id);
         }
 
         if (campos.length != NUMERO_DE_CAMPOS
-                || !this.ehInteiro(campos[CAMPO_ID])
+                || !idInteiro
                 || !this.ehNumeroFinito(campos[CAMPO_PESO])
                 || !this.ehNumeroFinito(campos[CAMPO_DISTANCIA])) {
             return this.rejeitar(identificador, MOTIVO_FORMATO);
@@ -86,7 +89,6 @@ public class InterpretadorDeLinha {
         }
 
         Perfil perfil = this.fabrica.criarPerfil(codigoPerfil);
-        int id = Integer.parseInt(campos[CAMPO_ID]);
         Encomenda encomenda = new Encomenda(id, modal, peso, distancia, origem, destino, perfil);
         return new LinhaInterpretada(encomenda);
     }

@@ -177,6 +177,17 @@ public class InterpretadorDeLinhaTest {
         confereRejeicao("2147483648;RODOVIARIO;10;10;A;B;ECONOMICO", "LINHA" + LINHA, "formato invalido");
     }
 
+    // O ID é o int lido: os zeros à esquerda e o sinal + somem, na rejeição e na encomenda (anotado para o T43).
+    @Test
+    public void idComZerosOuSinalSaiComoInteiro() {
+        confereRejeicao("007;ZZZ;10;10;A;B;ECONOMICO", "7", "codigo inexistente");
+        confereRejeicao("+7;ZZZ;10;10;A;B;ECONOMICO", "7", "codigo inexistente");
+
+        Encomenda encomenda = confereValida("007;RODOVIARIO;10;10;A;B;ECONOMICO");
+
+        assertEquals(7, encomenda.getId());
+    }
+
     @Test
     public void pesoNaNEhFormatoInvalido() {
         confereRejeicao("7;RODOVIARIO;NaN;10;A;B;ECONOMICO", "7", "formato invalido");
