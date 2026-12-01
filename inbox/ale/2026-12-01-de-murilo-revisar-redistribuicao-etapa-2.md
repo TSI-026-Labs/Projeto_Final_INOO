@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: aceito
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -40,3 +40,19 @@ defesa**: T38, T44, T43, T36, T45, T46 e T47.
   T34, T33, T37, T41 e T42.
 
 ## Resposta
+
+**Alexandre (2026-12-01):** revisei o PR #108 e **pedi mudanças** (review "Request changes" no GitHub). A divisão está
+certa no essencial: 19 cartões, 6 + 6 + 7, os números batem com o Documento de Projeto e o código da `dev` confere com o
+texto. Os ajustes pedidos, todos no `docs/divisao-projeto.md`:
+
+1. Marcar os trechos antigos que contradizem a seção nova: "Critério" ("Na Etapa 2 o critério continua valendo"), o T45
+   e o T46 com a Liliane em "Cartões que os três executam" e "A Liliane tem só um cartão de código" em "Pontos de
+   atenção".
+2. Incluir a tabela de trocas de dono (Alexandre → Liliane: T28, T32; Murilo → Liliane: T29; Liliane → Murilo: T37,
+   T42; Liliane → Alexandre: T38, T43 a T47).
+3. Escrever que o T38 deixa de depender do T35 (as linhas completas de saída da 8.3 ficam no T34 e no T41) e tirar esse
+   `dependeDe` na sincronização do quadro.
+4. Marcar como feito o item 3 antigo de "Situação e próximos passos".
+
+Aprovo assim que os ajustes subirem. Fica como `aceito` até lá. Enquanto isso, já começo o T38, o T44 e o T43, que não
+dependem da aprovação.
