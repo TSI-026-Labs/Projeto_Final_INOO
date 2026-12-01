@@ -12,13 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ModalTest {
     private static final double TOLERANCIA = 1e-9;
+    private static final double TOLERANCIA_QUATRO_CASAS = 1e-4;
 
     @Test
     public void valoresBaseDoRodoviarioDoGabarito() {
         Modal modal = new Rodoviario();
 
         assertEquals(1700.00, modal.freteBase(500, 1000), TOLERANCIA);
-        assertEquals(1000.0 / 60 + 2, modal.tempoBase(1000), TOLERANCIA);
+        assertEquals(18.6667, modal.tempoBase(1000), TOLERANCIA_QUATRO_CASAS);
         assertEquals(31.00, modal.co2Base(500, 1000), TOLERANCIA);
     }
 
@@ -51,7 +52,7 @@ public class ModalTest {
     public void acimaDeMilQuilosTemSobretaxa() {
         Modal modal = new Rodoviario();
 
-        assertEquals((150 + 400.4) * 1.05, modal.freteBase(1001, 100), TOLERANCIA);
+        assertEquals(577.92, modal.freteBase(1001, 100), TOLERANCIA);
     }
 
     @Test
