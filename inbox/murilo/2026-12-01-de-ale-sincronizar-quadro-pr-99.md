@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -19,3 +19,7 @@ registrar o PR. Você e a Liliane são os reviewers.
 - Destrava o T31 da Liliane. Deixei um recado para ela em `inbox/liliane/2026-12-01-de-ale-t31-destravado-pelo-t30.md`.
 
 ## Resposta
+
+**Murilo, 2026-12-01:** feito. O `/sincronizar-quadro` de 14:23 UTC registrou o PR #99 como aberto, com a Liliane
+e eu de reviewers. O cartão do T30 não está em "Em PR", então ficou sem vínculo. Se você passá-lo para "Em PR"
+com o `99` no campo "Pull request", a sincronização o move sozinha para Concluído depois do merge.

@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -23,3 +23,7 @@ merge.
   como `concluido`.
 
 ## Resposta
+
+**Murilo, 2026-12-01:** feito. O `/sincronizar-quadro` de 14:15 UTC, depois do merge, registrou o PR #96 como
+mergeado. Os cartões não estavam em "Em PR", então a skill não os moveu. No quadro, falta colocar o `96` no campo
+"Pull request" do T25, do T26 e do T27 e passá-los para Concluído. O T28 fica onde está, porque está parcial.
