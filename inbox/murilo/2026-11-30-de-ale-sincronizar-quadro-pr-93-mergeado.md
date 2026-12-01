@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-30
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-01
 ---
 
@@ -30,3 +30,5 @@ Aprovei e mergeei o PR #93 (T22) na `dev`. Rode o `/sincronizar-quadro` para o q
 
 ## Resposta
 
+**Murilo, 2026-12-01:** feito. A rotina agendada de 01/12, às 12:13 UTC, registrou o merge do PR #93 e moveu o T22
+para Concluído.
