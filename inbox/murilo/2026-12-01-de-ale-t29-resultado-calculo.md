@@ -28,6 +28,7 @@ planejar o que faço até lá.
 
 ## Resposta
 
-**Murilo, 2026-12-01:** comecei o T29 hoje, na `logitech/murilolss`. O `ResultadoCalculo` segue a 2.1.2 e a 2.2.1:
-frete, tempo e CO₂ arredondados no construtor, getters e o `public static arredondar(valor)` como único ponto do
-arredondamento. Deixo recado quando abrir o PR, para você seguir com o `Encomenda.calcular(perfil)`.
+**Murilo, 2026-12-01:** correção da resposta anterior, que dizia que eu tinha começado o T29 hoje. **O T29 não
+vai ser feito agora** e ainda não tem data. Não há código do `ResultadoCalculo` na `logitech/murilolss`. Quando eu
+retomar, deixo recado. Até lá, o `Encomenda.calcular(perfil)` e o resto do T28 continuam esperando por ele. Anotei no
+cartão do T28 o que falta para concluí-lo.
