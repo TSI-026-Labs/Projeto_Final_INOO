@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: aceito
+status: concluido
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -51,3 +51,7 @@ Do lado do Murilo, a T23 e a T24 trazem `Rejeicao`, `LinhaInterpretada`, `Fabric
 
 A explicação do polimorfismo sem `instanceof` (ET 3.2, 2.2.1 e 4.3) está na descrição do PR #96.
 
+
+**2026-12-01, Alexandre:** concluído. O Murilo aprovou e mergeou o PR #96 na `dev` (commit `f02d2da`), com as
+correções da revisão no `fc61c36` (27 testes passando). A T23 e a T24 já podem começar. O `calcular(perfil)` da
+`Encomenda` entra depois do T29, e a troca de perfil em execução (resto do T28), com o `Transporte`, depois do T30.
