@@ -49,7 +49,7 @@ public class MainTest {
     }
 
     @Test
-    public void entradaVaziaDaListaVazia() {
+    public void entradaVaziaDevolveListaVazia() {
         Scanner entrada = new Scanner("");
 
         List<String> linhas = Main.lerLinhas(entrada);
@@ -74,6 +74,18 @@ public class MainTest {
         List<String> linhas = Main.lerLinhas(entrada);
 
         assertEquals(2, linhas.size());
+    }
+
+    @Test
+    public void leQuebraDeLinhaDoWindows() {
+        Scanner entrada = new Scanner("primeira\r\n\r\nsegunda\r\n");
+
+        List<String> linhas = Main.lerLinhas(entrada);
+
+        assertEquals(3, linhas.size());
+        assertEquals("primeira", linhas.get(0));
+        assertEquals("", linhas.get(1));
+        assertEquals("segunda", linhas.get(2));
     }
 
     @Test
