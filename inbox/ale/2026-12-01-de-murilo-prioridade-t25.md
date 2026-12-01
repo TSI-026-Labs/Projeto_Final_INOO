@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: aceito
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -37,4 +37,17 @@ Do lado do Murilo, a T23 e a T24 trazem `Rejeicao`, `LinhaInterpretada`, `Fabric
 `CodigoDePerfil` e `InterpretadorDeLinha`, com os testes da 8.3. O `ProcessadorDeLote` continua como eco até o T33.
 
 ## Resposta
+
+**2026-12-01, Alexandre:** a `Encomenda` fica comigo. Para destravar a T23 e a T24 de uma vez, o PR #96
+(https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/96) traz o T25, o T26, o T27, o T28 e a `Encomenda`:
+
+- `Modal` abstrata com `freteBase`, `tempoBase`, `co2Base` (sobretaxa num único ponto) e `excedeCapacidade(double
+  peso)`, e `Rodoviario`, `Aereo` e `Aquaviario` em `model.calculo`. O `AEREO` com 500 kg e 1000 km dá 5250;
+- `Perfil` em `model.calculo.interfaces`, `PerfilPorMultiplicadores`, e `Economico`, `Rapido` e `Ecologico` em
+  `model.calculo`;
+- `Encomenda` em `model.transporte`, com o construtor da 3.3 e os getters `getId()`, `getModal()` e
+  `getPerfilPedido()` (além de peso, distância, origem e destino). **Sem o `calcular(perfil)`**, que devolve
+  `ResultadoCalculo` (seu T29): ele entra depois do T29.
+
+A explicação do polimorfismo sem `instanceof` (ET 3.2, 2.2.1 e 4.3) está na descrição do PR #96.
 
