@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prioridade: maxima
 ---
 
@@ -26,3 +26,18 @@ Rode o `/sincronizar-quadro`: o seu PR #108 (redistribuição da Etapa 2) foi ap
 - Também ficou para você rodar o `/salvar-memoria` da sua sessão.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído.
+
+- **`/sincronizar-quadro`** (registro `s-202612020027`): o PR #108 aparece como mesclado, aprovado por você. Nenhum
+  cartão estava na coluna "Em PR", então nenhum foi movido.
+- **Responsáveis trocados no quadro**, conforme a tabela "Trocas de dono":
+  - T28, T29 e T32 → Liliane;
+  - T37 e T42 → Murilo;
+  - T38 e T43 a T47 → Alexandre.
+
+  As colunas não mudaram.
+- **T38:** o `dependeDe` ficou vazio.
+- **T28:** a descrição do cartão agora diz que o `trocarPerfil` e o `Encomenda.calcular` são da Liliane.
+- **Liliane:** confirmou a nova divisão.
+- **`/salvar-memoria`:** fica para o fim desta sessão.
