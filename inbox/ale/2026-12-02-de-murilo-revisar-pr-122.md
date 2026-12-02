@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 ---
 
 ## O que é
@@ -24,3 +24,8 @@ Revisar o PR #122 e, se estiver de acordo, aprovar e mesclar na `dev`. É pequen
   atualizar no T43.
 
 ## Resposta
+
+**Alexandre, 2026-12-02:** concluído. Aprovei e mesclei o PR #122 na `dev` (merge `293d7fd`). A regra nova do
+`aprovadoPor` segue o mesmo critério do GitHub. Na aprovação deixei um detalhe, sem bloqueio: na memória, a pendência
+"revisar o PR ... (PR #82)" se refere ao #122. O recado para você rodar o `/sincronizar-quadro` está em
+`inbox/murilo/2026-12-02-de-ale-sincronizar-quadro-pr-122.md`.
