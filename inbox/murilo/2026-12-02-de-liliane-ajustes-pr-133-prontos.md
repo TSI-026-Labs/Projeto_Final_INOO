@@ -3,7 +3,7 @@ para: murilo
 de: liliane
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -22,3 +22,10 @@ Os três ajustes que você pediu no PR #133 (T28) estão no `a5126c8`. Pode revi
 - 140 testes passando. A revisão do Alexandre continua pendente.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído. Revisei o `a5126c8`, aprovei e fiz o merge do #133 na `dev` (`3fdeec3`).
+
+- **Ajustes:** os três estão certos (teste do `simular(null)`, descrição citando a 7.5 e nota no relatório de IA).
+- **Testes:** com o PR mesclado na `dev`, o `src` compila sem o JUnit e passam 140 de 140.
+- **Revisão do Alexandre:** não tinha saído até o merge. O PR entrou só com a minha aprovação.
+- **Falta no PR:** o item do `/salvar-memoria` ficou desmarcado no checklist.
