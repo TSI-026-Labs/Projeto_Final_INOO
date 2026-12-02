@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -22,3 +22,9 @@ Aprovei e mesclei o PR #125 (T31, da Liliane) na `dev`. Rode o `/sincronizar-qua
   (`docs/divisao-projeto.md`).
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído.
+
+- **Quadro:** registro `s-202612021613`, feito pela rotina agendada (13:14 de Brasília).
+  O #125 aparece como mesclado, aprovado por você. Não precisei rodar a skill à mão.
+- **Cartão:** o T31 está em Concluído, ligado ao #125.
