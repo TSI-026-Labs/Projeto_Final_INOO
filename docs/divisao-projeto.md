@@ -33,6 +33,9 @@ T47).
 **Exceção desde 2026-11-16, só na Etapa 1:** o T16 da Liliane trava o T17 do Murilo, e o T18 dela trava o T20 do
 Murilo. Na Etapa 2 o critério continua valendo.
 
+**Desde 2026-12-01, este critério não vale mais para a Etapa 2:** os cartões que faltam seguem a regra da cadeia
+inteira (ver "Redistribuição de 2026-12-01 (Etapa 2)").
+
 ## Cartões de cada um
 
 ### Murilo (14)
@@ -178,13 +181,31 @@ T25 a T27 e T30 (Alexandre). A parte de perfis do T28, que o Alexandre já entre
   ficam com uma pessoa só, junto com os testes dessas classes (T39 e T40).
 - **Inversão pedida pelo Murilo:** a primeira proposta dava essa cadeia ao Alexandre e o fechamento à Liliane. O Murilo
   pediu para inverter as duas listas, com o T28 indo para a Liliane. Assim a Liliane, que só tinha o T31 de código de
-  produção, passa a escrever a maior parte do código que falta. O Alexandre, que já escreveu o núcleo (T25 a T28 e
-  T30), fica com o fechamento.
+  produção, passa a escrever a maior parte do código que falta. O Alexandre, líder do projeto, que já escreveu o núcleo
+  (T25 a T28 e T30), fica com o fechamento.
 - **Testes com quem escreve o código:** o T39 e o T40 vão com a cadeia do transporte, e o T37 vai com o lote (o
-  `RelatorioTest` é do Murilo). O T38 testa a validação, que já está na `dev` (T24), então não espera ninguém.
+  `RelatorioTest` é do Murilo).
+- **T38 sem dependência:** na divisão de 2026-11-14 o T38 dependia do T24 e do T35. Pelo escopo novo, ele testa no
+  nível do `InterpretadorDeLinha` e da `FabricaDeCodigos`, que já estão na `dev` (T23 e T24), então a dependência do
+  T35 some. As **linhas completas de saída** da 8.3 dependem do `FormatadorDeSaida` e ficam no T34 e no T41 (Murilo).
+  Dois exemplos são `REJEITADA;LINHA<n>;formato invalido` e `VALIDA;7;3,40;2,50;0,00` com distância `-0.0`. Na
+  sincronização do quadro, o `dependeDe` do T38 fica vazio.
 - **T42 com o Murilo:** o `COMO_EXECUTAR.md` usa o comando conferido no stress test (T41).
-- **Fechamento com o Alexandre:** o T36, o T45, o T46 e o T47 dependem de todo o código na `dev`. São o fim do
-  projeto, e não uma parada no meio da cadeia. O T38, o T44 e o T43 começam na hora.
+- **Fechamento com o Alexandre, líder do projeto desde o começo:** o T36, o T43, o T44, o T45, o T46 e o T47 fecham a
+  entrega. Por decisão do Murilo, ficam com o Alexandre porque ele lidera o projeto desde o início e já revisa todos os
+  PRs. O T36, o T45, o T46 e o T47 dependem de todo o código na `dev`. São o fim do projeto, e não uma parada no meio
+  da cadeia. O T38, o T44 e o T43 começam na hora.
+
+### Trocas de dono
+
+| De → Para | Cartões |
+|---|---|
+| Alexandre → Liliane | T28, T32 |
+| Murilo → Liliane | T29 |
+| Liliane → Murilo | T37, T42 |
+| Liliane → Alexandre | T38, T43, T44, T45, T46, T47 |
+
+Continuam com o mesmo dono: T31, T39 e T40 (Liliane); T33, T34, T35 e T41 (Murilo); T36 (Alexandre).
 
 ### Único ponto compartilhado: o `ResultadoCalculo` (T29)
 
@@ -229,7 +250,7 @@ As seções citadas são do `docs/Documento_de_Projeto.md`.
 
 | Cartão | O que entrega |
 |---|---|
-| T38 | Conferir as tabelas da 8.3 contra o `InterpretadorDeLinhaTest` e o `FabricaDeCodigosTest` e acrescentar os casos que faltarem |
+| T38 | Conferir as tabelas da 8.3 contra o `InterpretadorDeLinhaTest` e o `FabricaDeCodigosTest` e acrescentar os casos que faltarem, no nível do interpretador e da fábrica (identificador e motivo da `Rejeicao`, valores da `Encomenda`). As linhas completas de saída ficam no T34 e no T41 |
 | T44 | Relatório de uso de IA (no máximo 3 páginas), a partir de `docs/relatorio_ia_notas.md`, com pelo menos 3 erros e 1 rejeição |
 | T43 | Seção "Do projeto ao código", com as mudanças de rumo anotadas nas memórias (`Encomenda` sem `calcular` provisório, `KG_POR_TONELADA`, privados e constantes do PR #102, `007`/`+7`, `requireNonNull`) e as que vierem dos outros PRs |
 | T36 | Revisão final de encapsulamento em todas as classes: atributos `private`, getters sem estado mutável, nada de `enum`, `Map`, `Set` ou `instanceof` fora da entrada (conferência da skill `/padrao-codigo`) |
@@ -240,8 +261,8 @@ As seções citadas são do `docs/Documento_de_Projeto.md`.
 ### Alternativa descartada
 
 A cadeia do transporte com o Alexandre e o fechamento com a Liliane, que foi a primeira proposta. Também deixava
-cada um com uma cadeia inteira, mas a Liliane chegaria à defesa sem nenhuma classe de produção. O Murilo pediu a
-inversão.
+cada um com uma cadeia inteira, mas a Liliane chegaria à defesa sem nenhuma classe de produção, e os cartões finais
+sairiam do líder do projeto. O Murilo pediu a inversão.
 
 ## Distribuição
 
@@ -262,10 +283,13 @@ Pontos de atenção:
 - **A Liliane tem só um cartão de código de produção (T31).** Na defesa individual ela precisa alterar o código ao
   vivo. Os testes (T37 a T40), o T43 ("Do projeto ao código") e o ensaio (T45) dão a ela contato com o código de
   todos, e a regra "todos precisam entender tudo" continua valendo. Desde 2026-11-16 ela também escreve partes do
-  documento da Etapa 1 (T09 e T16).
+  documento da Etapa 1 (T09 e T16). **Desatualizado desde 2026-12-01:** a Liliane passou a ter a cadeia do transporte
+  (T28, T29, T31 e T32), com a maior parte do código de produção que falta (ver "Redistribuição de 2026-12-01 (Etapa
+  2)").
 - **O Alexandre concentrava a Etapa 1** (8 cartões até 27/11). O ajuste de 2026-11-16 passou 3 deles para a
   Liliane. Ele também saiu dos cartões finais (T43 a T46), que antes acumulavam a carga dele em 04/12, somada à
-  revisão de todos os PRs.
+  revisão de todos os PRs. **Desatualizado desde 2026-12-01:** os cartões finais (T36, T43 a T47) voltaram para o
+  Alexandre, líder do projeto (ver "Redistribuição de 2026-12-01 (Etapa 2)").
 - **T35:** continua com o Murilo, como o Alexandre decidiu na revisão do PR #14. Tratar linha inválida faz parte
   da camada de entrada e validação.
 - **T08:** as duas dúvidas do recado `inbox/liliane/2026-11-10-de-murilo-t07-pronto-para-o-t08.md` (onde ficam a
@@ -281,8 +305,8 @@ os três fizeram:
 
 - **T04** (Liliane): cada um atualiza a própria branch e lê `contexto/projeto-exemplo.md`.
 - **T20** (Murilo): revisão cruzada do documento. Cada um lê as partes dos outros e confirma que entende tudo.
-- **T45** (Liliane): cada um ensaia um cenário de evolução em até 5 minutos.
-- **T46** (Liliane): cada um prepara a própria defesa oral.
+- **T45** (Alexandre desde 2026-12-01; antes, Liliane): cada um ensaia um cenário de evolução em até 5 minutos.
+- **T46** (Alexandre desde 2026-12-01; antes, Liliane): cada um prepara a própria defesa oral.
 
 ## Como as partes se encontram
 
@@ -319,7 +343,7 @@ os três fizeram:
 1. **Feito:** a divisão de 2026-11-14 foi aprovada no PR #17 e gravada no quadro.
 2. **Feito (2026-11-16):** o quadro já mostra a Liliane como responsável pelo T09, pelo T16 e pelo T18. O Alexandre e
    a Liliane receberam recados na inbox.
-3. Falta a aprovação do Alexandre no PR que leva este ajuste para a `dev`.
+3. **Feito:** o ajuste de 2026-11-16 foi aprovado e está na `dev` (commits `dd6229d`, `d842d8a` e `c39c68b`).
 4. Qualquer troca de dono daqui em diante é combinada na inbox e anotada neste arquivo.
 5. **2026-12-01:** a redistribuição da Etapa 2 vai em PR para a `dev`, com o Alexandre e a Liliane como reviewers e
    prioridade máxima. Depois das duas aprovações, o quadro recebe os novos responsáveis.
