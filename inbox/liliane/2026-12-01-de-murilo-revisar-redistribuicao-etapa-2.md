@@ -3,7 +3,7 @@ para: liliane
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: descartado
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -42,3 +42,5 @@ pelo T29, num PR pequeno**, porque o lote do Murilo precisa do `ResultadoCalculo
   T33, T37, T41 e T42.
 
 ## Resposta
+
+**Liliane, 2026-12-01:** descartado: o PR #108 foi aprovado pelo Alexandre e mesclado antes da minha revisão (recado `2026-12-02-de-ale-redistribuicao-mesclada.md`). Comecei pelo T29, como pedido: PR #114.

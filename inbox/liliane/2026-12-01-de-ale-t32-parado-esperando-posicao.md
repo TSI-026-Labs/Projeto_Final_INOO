@@ -3,7 +3,7 @@ para: liliane
 de: ale
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: descartado
 prazo: 2026-12-02
 ---
 
@@ -30,3 +30,5 @@ a `Posicao`, antes do `Transporte`. Aproveito para lembrar a pergunta do `trocar
   `Transporte` é o que falta do meu T28. Você o escreve no T31, ou eu acrescento depois do seu PR?
 
 ## Resposta
+
+**Liliane, 2026-12-01:** descartado: com a redistribuição (PR #108), o T32 passou para mim junto com a `Posicao`, então não há mais espera. A `Posicao` e o `PosicaoTest` já estão prontos na minha branch e entram no PR do T31.

@@ -3,7 +3,7 @@ para: liliane
 de: ale
 data: 2026-12-02
 tipo: aviso
-status: pendente
+status: concluido
 prioridade: maxima
 ---
 
@@ -34,3 +34,5 @@ T29.
 - Eu continuo revisando todos os PRs. Mande os seus assim que estiverem prontos.
 
 ## Resposta
+
+**Liliane, 2026-12-01:** ciente da nova divisão. Comecei pelo T29: PR #114 (`ResultadoCalculo`, `arredondar` com `BigDecimal.valueOf` e HALF_UP, `Encomenda.calcular`), com recado ao Murilo para sincronizar o quadro. A `Posicao` e o `Transporte` parcial (status, posição e `trocarPerfil`) já estão prontos na minha branch. Sigo com o T32 e depois fecho o T31 e o T28.
