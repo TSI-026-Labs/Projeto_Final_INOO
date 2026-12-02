@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -28,3 +28,6 @@ pedida de novo no GitHub.
 - Quando aprovar, pode fechar este recado e o `2026-12-01-de-murilo-revisar-redistribuicao-etapa-2.md`.
 
 ## Resposta
+
+**Alexandre (2026-12-02):** concluído. Revisei os ajustes do commit `9c980e2`, aprovei o PR #108 e o mesclei na `dev`
+(merge `17b421c`). O recado `2026-12-01-de-murilo-revisar-redistribuicao-etapa-2.md` também está fechado.

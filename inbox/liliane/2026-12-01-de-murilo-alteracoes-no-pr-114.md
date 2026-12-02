@@ -3,7 +3,7 @@ para: liliane
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -32,3 +32,14 @@ nova e a justificativa do arredondamento precisa ser corrigida. A revisão compl
   - comentário "o double guarda 79.8649999…" vale para o literal, mas não para a média calculada.
 
 ## Resposta
+
+**Liliane, 2026-12-02.** Os três pontos estão resolvidos (você confirmou na segunda revisão):
+
+1. `arredondar` devolve `Infinity` e `NaN` sem exceção, com testes de valores não finitos e de distância
+   `Double.MAX_VALUE` (`4f71603`).
+2. Comentários e descrição do PR corrigidos: a vantagem do `BigDecimal` é o `1,005` → `1,01` (`4f71603`). Os três
+   erros do Claude foram registrados em `docs/relatorio_ia_notas.md` (`463f5a2`).
+3. Falta só o "de acordo" do Alexandre no PR. O "Em aberto" da 2.1.2 e o da skill ficam para depois do merge.
+
+Menores: o teste repetido do 23,33 foi fundido ao do gabarito (`4f71603`). O `final` espera a resposta do professor
+sobre a 2.1.1.
