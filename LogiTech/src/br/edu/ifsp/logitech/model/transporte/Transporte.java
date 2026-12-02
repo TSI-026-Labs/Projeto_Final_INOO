@@ -1,11 +1,10 @@
 package br.edu.ifsp.logitech.model.transporte;
 
-import br.edu.ifsp.logitech.model.calculo.ResultadoCalculo;
 import br.edu.ifsp.logitech.model.calculo.interfaces.Perfil;
 import br.edu.ifsp.logitech.model.status.Aguardando;
 import br.edu.ifsp.logitech.model.status.Status;
 
-// PENDENTE (T32): faltam as duas listas de interessados, adicionar e remover, e o envio do Aviso.
+// As duas listas de interessados, adicionar e remover, e o envio do Aviso entram com o T32 (PENDENTE abaixo).
 public class Transporte {
     private Encomenda encomenda;
     private Status status;
@@ -50,28 +49,6 @@ public class Transporte {
         this.posicao = nova;
         // PENDENTE (T32): montar o Aviso com a posição nova e avisar os interessados em posição.
         return true;
-    }
-
-    // 6.2: quem decide se a troca pode é o status. A troca não avisa ninguém, aceita ou rejeitada.
-    public boolean trocarPerfil(Perfil perfil) {
-        if (perfil == null) {
-            return false;
-        }
-        if (!this.status.permiteTrocaDePerfil()) {
-            return false;
-        }
-        this.perfilVigente = perfil;
-        return true;
-    }
-
-    // 2.1.3 e 6.2: os dois só chamam o cálculo da encomenda, que existe uma vez só.
-    // A simulação não muda o perfil vigente, não avisa ninguém e vale em qualquer status, por isso não pergunta ao status.
-    public ResultadoCalculo simular(Perfil perfil) {
-        return this.encomenda.calcular(perfil);
-    }
-
-    public ResultadoCalculo calcularAtual() {
-        return this.encomenda.calcular(this.perfilVigente);
     }
 
     public boolean temPosicao() {
