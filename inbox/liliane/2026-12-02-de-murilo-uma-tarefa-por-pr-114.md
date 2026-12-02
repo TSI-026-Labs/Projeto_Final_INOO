@@ -5,6 +5,7 @@ data: 2026-12-02
 tipo: tarefa
 status: pendente
 prazo: 2026-12-02
+prioridade: maxima
 ---
 
 ## O que é
