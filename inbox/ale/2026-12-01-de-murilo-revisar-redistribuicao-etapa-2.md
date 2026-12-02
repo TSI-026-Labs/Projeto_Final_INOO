@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-01
 tipo: tarefa
-status: aceito
+status: concluido
 prazo: 2026-12-02
 prioridade: maxima
 ---
@@ -56,3 +56,7 @@ texto. Os ajustes pedidos, todos no `docs/divisao-projeto.md`:
 
 Aprovo assim que os ajustes subirem. Fica como `aceito` até lá. Enquanto isso, já começo o T38, o T44 e o T43, que não
 dependem da aprovação.
+
+**Alexandre (2026-12-02):** concluído. O Murilo fez os quatro ajustes no commit `9c980e2`. Aprovei o PR #108 e o
+mesclei na `dev` (merge `17b421c`). A Liliane ainda não tinha revisado quando o PR foi mesclado. Os cartões T38, T44,
+T43, T36, T45, T46 e T47 ficam comigo.
