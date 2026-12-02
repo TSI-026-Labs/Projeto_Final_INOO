@@ -228,7 +228,7 @@ As seções citadas são do `docs/Documento_de_Projeto.md`.
 
 | Cartão | O que entrega |
 |---|---|
-| T29 | `ResultadoCalculo` (`model.calculo`): frete, tempo e CO₂ finais, arredondados no construtor; getters; `public static arredondar(valor)`, único ponto do arredondamento, HALF_UP com 2 casas (2.1.2; o 79,865 → 79,87 decide o método). `Encomenda.calcular(perfil)`. Testes: `ResultadoCalculoTest` e os valores finais do gabarito no `EncomendaTest` (8.2) |
+| T29 | `ResultadoCalculo` (`model.calculo`): frete, tempo e CO₂ finais, arredondados no construtor; getters; `public static arredondar(valor)`, único ponto do arredondamento, HALF_UP com 2 casas (2.1.2; o 1,005 → 1,01 decide o método, porque a média do gabarito dá 79,87 com qualquer um). `Encomenda.calcular(perfil)`. Testes: `ResultadoCalculoTest` e os valores finais do gabarito no `EncomendaTest` (8.2) |
 | T31 | `Posicao` (`posicaoValida`, `mesmaPosicao`, getters) e `Transporte` (status começando em `Aguardando`, posição ausente, perfil vigente igual ao pedido, duas listas de interessados; `iniciarTransito`, `entregar` e `atualizarPosicao` → `boolean`; avisa só quando o valor muda). Testes: `PosicaoTest` e a parte de status e posição do `TransporteTest` (2.2.2, 6.3, 8.5) |
 | T32 | `Aviso` imutável, `InteressadoEmStatus`, `InteressadoEmPosicao`, `CentralDeControle`, `AuditoriaAmbiental` e `Cliente`; adicionar e remover interessado no `Transporte`. Decidir o texto do log e da mensagem (proposta na mesa: `STATUS \| encomenda 1 \| EM_TRANSITO \| posicao -23.5, -46.6`) (2.2.4, 6.3) |
 | T28 | O que falta: `trocarPerfil(perfil)` → `boolean`, perguntando `permiteTrocaDePerfil()` ao status; `simular(perfil)` e `calcularAtual()`, que só chamam `encomenda.calcular(...)` (6.2) |
