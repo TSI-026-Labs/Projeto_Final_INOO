@@ -36,6 +36,8 @@ public class EncomendaTest {
 
     // ---------- 8.2 Gabarito (RN 12): valores finais ----------
 
+    // O tempo 23,33 também prova que o arredondamento vem depois do perfil (8.2): arredondar a base daria
+    // 18,67 x 1,25 = 23,3375 -> 23,34.
     @Test
     public void gabaritoRodoviarioEconomico() {
         Encomenda encomenda = new Encomenda(1, new Rodoviario(), 500, 1000, "A", "B", new Economico());
@@ -104,14 +106,15 @@ public class EncomendaTest {
         assertEquals(0.00, resultado.getCo2(), TOLERANCIA);
     }
 
-    // Arredondar a base daria 18,67 x 1,25 = 23,3375 -> 23,34. O certo arredonda só depois do perfil.
+    // Revisão do PR #114: a validação só exige número finito, e a distância máxima do double faz o frete estourar para
+    // Infinity. O cálculo não pode lançar exceção (o lote continua); o que imprimir nesse caso fica para o grupo.
     @Test
-    public void arredondamentoDepoisDoPerfilEnaoNaBase() {
-        Encomenda encomenda = new Encomenda(1, new Rodoviario(), 500, 1000, "A", "B", new Economico());
+    public void distanciaEnormeNaoLancaExcecao() {
+        Encomenda encomenda = new Encomenda(8, new Rodoviario(), 10, Double.MAX_VALUE, "A", "B", new Rapido());
 
         ResultadoCalculo resultado = encomenda.calcular(encomenda.getPerfilPedido());
 
-        assertEquals(23.33, resultado.getTempo(), TOLERANCIA);
+        assertEquals(Double.POSITIVE_INFINITY, resultado.getFrete());
     }
 
     // 8.3: distância -0.0 é válida, e o CO2 sai 0,00, e não -0,00. Sem delta, o assertEquals diferencia 0.0 de -0.0.

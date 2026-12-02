@@ -19,9 +19,14 @@ public class ResultadoCalculo {
     }
 
     // Único ponto do arredondamento (2.1.2): 2 casas, HALF_UP.
-    // BigDecimal.valueOf parte do texto do double (79.865), e não do valor binário (79.86499999...), por isso o 5 sobe.
-    // O -0.0 sai como 0.0, porque o BigDecimal não tem zero negativo (caso da distância -0.0 na 8.3).
+    // BigDecimal.valueOf parte do valor decimal que o double representa (1.005), e não do binário (1.00499999...),
+    // então o HALF_UP é exato: 1,005 vira 1,01. Com Math.round(valor * 100) / 100.0 sairia 1,0.
+    // Infinity e NaN voltam como vieram: o BigDecimal lançaria NumberFormatException, e uma distância enorme que
+    // passa pela validação não pode derrubar o lote.
     public static double arredondar(double valor) {
+        if (!Double.isFinite(valor)) {
+            return valor;
+        }
         return BigDecimal.valueOf(valor).setScale(CASAS_DECIMAIS, RoundingMode.HALF_UP).doubleValue();
     }
 
