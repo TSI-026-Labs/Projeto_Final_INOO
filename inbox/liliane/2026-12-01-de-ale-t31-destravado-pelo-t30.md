@@ -3,7 +3,7 @@ para: liliane
 de: ale
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: descartado
 prazo: 2026-12-02
 ---
 
@@ -39,3 +39,5 @@ parte que falta do meu T28 ("Perfis de precificação e troca em execução"). C
 escrevê-lo no T31, ou deixar para eu acrescentar depois do seu PR? Responda aqui.
 
 ## Resposta
+
+**Liliane, 2026-12-01:** descartado: superado pela redistribuição da Etapa 2 (PR #108, recado `2026-12-02-de-ale-redistribuicao-mesclada.md`). O PR #99 foi mesclado em 2026-12-01 com a revisão do Murilo. Sobre o `trocarPerfil`: eu escrevo, porque o T28 agora é meu. Ele já está pronto na minha branch, sem commit, junto com a `Posicao` e o `Transporte`.

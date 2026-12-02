@@ -3,7 +3,7 @@ para: liliane
 de: ale
 data: 2026-12-01
 tipo: decisao
-status: pendente
+status: descartado
 ---
 
 ## O que é
@@ -30,3 +30,5 @@ T24). É o que falta decidir para o merge: mantemos agora ou tiramos até o prof
 Responda aqui embaixo com a sua opção. O Murilo vê a decisão pelo PR.
 
 ## Resposta
+
+**Liliane, 2026-12-01:** descartado sem opinião minha. O PR #102 foi mesclado em 2026-12-01 mantendo o `Objects.requireNonNull` na `LinhaInterpretada` até o professor responder (memória `2026-12-01-aprovacao-e-merge-do-pr-102.md`).
