@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 // Casos da 8.5 (status e posição) e o perfil vigente inicial (T31); troca de perfil, cálculo atual e simulação (T28).
 // Os da 8.5 "nenhum interessado recebe aviso" e os da 8.7 entram com os interessados (T32 e T40).
@@ -280,6 +281,22 @@ public class TransporteTest {
         Perfil ecologico = new Ecologico();
 
         this.confereMesmoResultado(encomenda.calcular(ecologico), transporte.simular(ecologico));
+        assertSame(pedido, transporte.getPerfilVigente());
+    }
+
+    // 7.5, decisão 2: a simulação devolve um ResultadoCalculo e não tem como responder false, por isso lança a exceção.
+    @Test
+    public void simularComNullLancaNullPointerExceptionSemTrocarOVigente() {
+        Perfil pedido = new Economico();
+        Transporte transporte = new Transporte(this.novaEncomenda(pedido));
+        Perfil nenhum = null;
+
+        try {
+            transporte.simular(nenhum);
+            fail("simular(null) deveria lançar NullPointerException");
+        } catch (NullPointerException e) {
+            // Esperado: o fail acima só roda se a exceção não vier.
+        }
         assertSame(pedido, transporte.getPerfilVigente());
     }
 }
