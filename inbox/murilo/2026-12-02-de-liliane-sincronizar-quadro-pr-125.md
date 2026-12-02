@@ -3,7 +3,7 @@ para: murilo
 de: liliane
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -20,3 +20,9 @@ Abri o PR #125 (T31) para a `dev`. Rode o `/sincronizar-quadro` para o quadro li
 - **Próximos:** o T28 e depois o T39, cada um no seu PR, só depois do merge do anterior.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído.
+
+- **Quadro:** registro `s-202612021613`, feito pela rotina agendada (13:14 de Brasília).
+  O #125 já entrou como mesclado, aprovado pelo Alexandre.
+- **Cartão:** o T31 está em Concluído, ligado ao #125.

@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: aviso
-status: pendente
+status: concluido
 ---
 
 ## O que é
@@ -23,3 +23,6 @@ pedido de alterações: uma rodada fecha os dois recados.
   `inbox/murilo/2026-12-02-de-ale-sincronizar-quadro-pr-122.md`.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído. O aviso ficou para trás: a Liliane fez os ajustes (`70f732c`), e o #125 foi aprovado
+e mesclado (`4c88f7c`). O quadro já mostra o merge (registro `s-202612021613`).

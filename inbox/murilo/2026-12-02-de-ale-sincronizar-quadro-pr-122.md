@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -21,3 +21,9 @@ Aprovei e mesclei o seu PR #122 (regra do `aprovadoPor` na skill `/sincronizar-q
   #82. É o #122; o #82 é só o caso que motivou a regra. Se quiser, ajuste na próxima memória.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído.
+
+- **Quadro:** registro `s-202612021613`, feito pela rotina agendada (13:14 de Brasília).
+  O #122 aparece como mesclado, aprovado por você. Não precisei rodar a skill à mão.
+- **Detalhe da memória (#82 e #122):** ainda não foi ajustado. Fica para a próxima memória.

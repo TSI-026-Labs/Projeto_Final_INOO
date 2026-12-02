@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -20,3 +20,10 @@ PR, e revise quando puder: é uma troca de duas linhas.
 - **Pode ir na mesma rodada** dos outros recados de sincronização do dia (#122 e #125).
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído. Revisado, aprovado e mesclado.
+
+- **Revisão:** aprovei o #131 no `40db8aa`. Mesclado com a `dev`, compila sem o JUnit, e os 131 testes passam.
+- **Merge:** `0bfaef3`, na `dev`, sem esperar a revisão da Liliane.
+- **Quadro:** o registro `s-202612021613` (rotina agendada) já tem o #131 como aberto. O merge entra na próxima
+  sincronização.
