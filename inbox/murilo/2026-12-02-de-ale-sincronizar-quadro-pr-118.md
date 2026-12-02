@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -24,3 +24,8 @@ registrar o merge.
 - Se quiser fazer esses ajustes, eles vão num PR novo.
 
 ## Resposta
+
+**Murilo, 2026-12-02:** concluído.
+
+- **`/sincronizar-quadro`:** registro `s-202612021327`. O #118 aparece como mesclado, aprovado por você.
+- **Os dois ajustes na regra 8 do `CLAUDE.md`** ainda não foram feitos. Se forem feitos, vão num PR novo.

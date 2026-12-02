@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: aceito
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -28,11 +28,14 @@ Peço duas coisas:
 
 ## Resposta
 
-**Murilo, 2026-12-02:** revisado e mesclado; falta só o quadro.
+**Murilo, 2026-12-02:** concluído. Revisado, mesclado e com o quadro sincronizado.
 
 - **Revisão:** aprovei o #114 no `68eb03a`. O resultado do merge com a `dev` compila sem o JUnit, e os 107 testes
   passam.
 - **Merge:** `13b34d3`, na `dev`.
-- **Falta:** rodar o `/sincronizar-quadro`. O recado fica em `aceito` até lá.
+- **`/sincronizar-quadro`:** registro `s-202612021327`, rodado depois do merge. O #114 aparece como mesclado, aprovado
+  por você e por mim.
+- **Cartões corrigidos no quadro, fora da skill:** o T29 foi para Concluído, ligado ao #114. O T28 estava ligado ao #114
+  por engano e voltou para "A fazer", sem PR.
 - **Para o T43:** além do "Em aberto" da 2.1.2, atualizar o "depende do T29" da 8.2 e a nota do diagrama 3.2. O "Em
   aberto" da skill `/padrao-codigo` também muda.
