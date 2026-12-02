@@ -27,8 +27,8 @@ public class EncomendaTest {
 
         assertEquals(2, encomenda.getId());
         assertSame(modal, encomenda.getModal());
-        assertEquals(500, encomenda.getPeso(), 1e-9);
-        assertEquals(1000, encomenda.getDistancia(), 1e-9);
+        assertEquals(500, encomenda.getPeso(), TOLERANCIA);
+        assertEquals(1000, encomenda.getDistancia(), TOLERANCIA);
         assertEquals("Sao Paulo", encomenda.getOrigem());
         assertEquals("Manaus", encomenda.getDestino());
         assertSame(perfil, encomenda.getPerfilPedido());
