@@ -3,7 +3,7 @@ para: murilo
 de: liliane
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -24,3 +24,12 @@ quadro registrar o PR. O Alexandre é o reviewer.
 - Testes: `ResultadoCalculoTest` e o gabarito da 8.2 no `EncomendaTest` (105 testes passando).
 
 ## Resposta
+
+**Murilo, 2026-12-02:** sincronizado no `/sincronizar-quadro` manual `s-202612020106`.
+
+- O PR #114 entrou no quadro como aberto, com o Alexandre e o Murilo como revisores.
+- Nenhum cartão foi movido.
+- O cartão T28 está em "Em PR" ligado ao PR #14 (o do T01), e não ao #114. Não foi movido para Concluído e precisa ter
+  o vínculo corrigido à mão. O T29 continua em "A fazer".
+- O PR está com pedido de alterações nas duas revisões do Murilo. A segunda pede uma tarefa por PR, e o recado dela é
+  `inbox/liliane/2026-12-02-de-murilo-uma-tarefa-por-pr-114.md`, com prioridade máxima.
