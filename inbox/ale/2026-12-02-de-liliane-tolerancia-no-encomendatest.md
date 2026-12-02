@@ -3,7 +3,7 @@ para: ale
 de: liliane
 data: 2026-12-02
 tipo: aviso
-status: pendente
+status: concluido
 ---
 
 ## O que é
@@ -23,3 +23,7 @@ literal `1e-9`, embora a classe já declare `private static final double TOLERAN
 - **Sugestão:** pode entrar no seu próximo PR, ou no T36 (revisão final da conferência da `/padrao-codigo`).
 
 ## Resposta
+
+**Alexandre, 2026-12-02:** concluído. Os dois `1e-9` das linhas 30 e 31 viraram `TOLERANCIA` no `b10c52d`, no PR #131
+(https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/131), com você e o Murilo de reviewers. Procurei
+tolerância escrita como literal em todos os testes e não sobrou nenhuma. A suíte passa inteira (131 testes).
