@@ -229,8 +229,8 @@ As seções citadas são do `docs/Documento_de_Projeto.md`.
 | Cartão | O que entrega |
 |---|---|
 | T29 | `ResultadoCalculo` (`model.calculo`): frete, tempo e CO₂ finais, arredondados no construtor; getters; `public static arredondar(valor)`, único ponto do arredondamento, HALF_UP com 2 casas (2.1.2; o 1,005 → 1,01 decide o método, porque a média do gabarito dá 79,87 com qualquer um). `Encomenda.calcular(perfil)`. Testes: `ResultadoCalculoTest` e os valores finais do gabarito no `EncomendaTest` (8.2) |
-| T31 | `Posicao` (`posicaoValida`, `mesmaPosicao`, getters) e `Transporte` (status começando em `Aguardando`, posição ausente, perfil vigente igual ao pedido, duas listas de interessados; `iniciarTransito`, `entregar` e `atualizarPosicao` → `boolean`; avisa só quando o valor muda). Testes: `PosicaoTest` e a parte de status e posição do `TransporteTest` (2.2.2, 6.3, 8.5) |
-| T32 | `Aviso` imutável, `InteressadoEmStatus`, `InteressadoEmPosicao`, `CentralDeControle`, `AuditoriaAmbiental` e `Cliente`; adicionar e remover interessado no `Transporte`. Decidir o texto do log e da mensagem (proposta na mesa: `STATUS \| encomenda 1 \| EM_TRANSITO \| posicao -23.5, -46.6`) (2.2.4, 6.3) |
+| T31 | `Posicao` (`posicaoValida`, `mesmaPosicao`, getters) e `Transporte` (status começando em `Aguardando`, posição ausente, perfil vigente igual ao pedido; `iniciarTransito`, `entregar` e `atualizarPosicao` → `boolean`). Testes: `PosicaoTest` e a parte de status e posição do `TransporteTest` (2.2.2, 6.3, 8.5). As listas de interessados passaram para o T32 em 2026-12-02 (ver "Histórico") |
+| T32 | `Aviso` imutável, `InteressadoEmStatus`, `InteressadoEmPosicao`, `CentralDeControle`, `AuditoriaAmbiental` e `Cliente`; no `Transporte`, as duas listas de interessados, adicionar e remover interessado e o envio do `Aviso` só quando o valor muda. Decidir o texto do log e da mensagem (proposta na mesa: `STATUS \| encomenda 1 \| EM_TRANSITO \| posicao -23.5, -46.6`) (2.2.4, 6.3) |
 | T28 | O que falta: `trocarPerfil(perfil)` → `boolean`, perguntando `permiteTrocaDePerfil()` ao status; `simular(perfil)` e `calcularAtual()`, que só chamam `encomenda.calcular(...)` (6.2) |
 | T39 | Tabela da 8.6 no `TransporteTest`: 1445,00 → 2380,00 → 1870,00, rejeição em `ENTREGUE`, simular sem mudar o vigente, nenhum aviso, dois transportes independentes |
 | T40 | `AvisosTest` com os 7 passos da 8.7 (35,65 do perfil vigente na auditoria), dois transportes entregues (98,20), interessado removido, cópias e aviso imutável |
@@ -252,7 +252,7 @@ As seções citadas são do `docs/Documento_de_Projeto.md`.
 |---|---|
 | T38 | Conferir as tabelas da 8.3 contra o `InterpretadorDeLinhaTest` e o `FabricaDeCodigosTest` e acrescentar os casos que faltarem, no nível do interpretador e da fábrica (identificador e motivo da `Rejeicao`, valores da `Encomenda`). As linhas completas de saída ficam no T34 e no T41 |
 | T44 | Relatório de uso de IA (no máximo 3 páginas), a partir de `docs/relatorio_ia_notas.md`, com pelo menos 3 erros e 1 rejeição |
-| T43 | Seção "Do projeto ao código", com as mudanças de rumo anotadas nas memórias (`Encomenda` sem `calcular` provisório, `KG_POR_TONELADA`, privados e constantes do PR #102, `007`/`+7`, `requireNonNull`) e as que vierem dos outros PRs |
+| T43 | Seção "Do projeto ao código", com as mudanças de rumo anotadas nas memórias (`Encomenda` sem `calcular` provisório, `KG_POR_TONELADA`, privados e constantes do PR #102, `007`/`+7`, `requireNonNull`, listas de interessados do `Transporte` entregues com o T32 e não com o T31) e as que vierem dos outros PRs |
 | T36 | Revisão final de encapsulamento em todas as classes: atributos `private`, getters sem estado mutável, nada de `enum`, `Map`, `Set` ou `instanceof` fora da entrada (conferência da skill `/padrao-codigo`) |
 | T45 | Coordenar o ensaio: cada um dos três faz um cenário da seção 7 em até 5 minutos |
 | T46 | Coordenar a preparação da defesa oral individual |
@@ -337,6 +337,9 @@ os três fizeram:
   Alexandre para a Liliane (ver "Ajuste de 2026-11-16").
 - **2026-12-01:** os 19 cartões da Etapa 2 que faltam são redistribuídos por cadeia inteira de dependência: Liliane 6,
   Murilo 6, Alexandre 7 (ver "Redistribuição de 2026-12-01 (Etapa 2)").
+- **2026-12-02 (revisão do PR #114):** uma tarefa por PR. As duas listas de interessados do `Transporte` e o envio
+  do `Aviso` passam do T31 para o T32, porque dependem das interfaces que o T32 cria. Assim o T31 fecha inteiro,
+  sem ficar "parcial" até o T32. Alternativa descartada: manter as listas no T31 e deixar o cartão aberto até o T32.
 
 ## Situação e próximos passos
 
