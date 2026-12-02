@@ -10,13 +10,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 // Casos de posição da 8.5 que não dependem do Transporte. Os que dependem dele
 // (par rejeitado mantém a posição anterior, posição aceita em ENTREGUE) ficam no TransporteTest.
 public class PosicaoTest {
+    private static final double TOLERANCIA = 1e-9;
 
     @Test
     public void guardaLatitudeELongitude() {
         Posicao posicao = new Posicao(-23.5, -46.6);
 
-        assertEquals(-23.5, posicao.getLatitude(), 1e-9);
-        assertEquals(-46.6, posicao.getLongitude(), 1e-9);
+        assertEquals(-23.5, posicao.getLatitude(), TOLERANCIA);
+        assertEquals(-46.6, posicao.getLongitude(), TOLERANCIA);
     }
 
     @Test
