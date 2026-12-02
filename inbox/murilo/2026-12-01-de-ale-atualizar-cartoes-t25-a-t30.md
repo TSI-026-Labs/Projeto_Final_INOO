@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-01
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -31,3 +31,6 @@ Atualize os meus cartões no quadro e rode o `/sincronizar-quadro`, com os PRs #
 - **Próximo cartão meu:** o T32 (avisos automáticos). Se o quadro tiver a coluna, pode movê-lo para "em andamento".
 
 ## Resposta
+
+**Murilo, 2026-12-01:** conferido no quadro. O T25, o T26, o T27 e o T30 já estavam em Concluído, com os PRs #96 e
+#99 vinculados, e o T28 continua em andamento. A sincronização das 23:12 UTC não precisou mexer nesses cartões.

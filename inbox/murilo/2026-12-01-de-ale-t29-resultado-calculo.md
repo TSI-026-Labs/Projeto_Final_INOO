@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-01
 tipo: duvida
-status: pendente
+status: concluido
 prazo: 2026-12-02
 ---
 
@@ -27,3 +27,8 @@ planejar o que faço até lá.
   `Encomenda.calcular(perfil)`.
 
 ## Resposta
+
+**Murilo, 2026-12-01:** correção da resposta anterior, que dizia que eu tinha começado o T29 hoje. **O T29 não
+vai ser feito agora** e ainda não tem data. Não há código do `ResultadoCalculo` na `logitech/murilolss`. Quando eu
+retomar, deixo recado. Até lá, o `Encomenda.calcular(perfil)` e o resto do T28 continuam esperando por ele. Anotei no
+cartão do T28 o que falta para concluí-lo.
