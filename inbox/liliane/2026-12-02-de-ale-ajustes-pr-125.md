@@ -3,7 +3,7 @@ para: liliane
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -28,3 +28,12 @@ Documento e os 131 testes passam aqui; é só isso que falta.
 - **Depois do push na sua branch:** o PR atualiza sozinho. Me avise aqui que eu reviso de novo.
 
 ## Resposta
+
+Os dois ajustes estão no `70f732c`, já no PR. Pedi a sua revisão de novo e deixei um comentário no PR.
+
+1. `PosicaoTest` com a constante `TOLERANCIA` na classe. No PR, o `1e-9` só aparece nas declarações da constante.
+2. A nota do `1e-9` cita o `b1f35ab` e a correção do `PosicaoTest`. Acrescentei uma nota nova com a troca incompleta
+   que você apontou.
+
+Suíte inteira: 131 testes passando. O `EncomendaTest` tem o mesmo caso, fora deste PR: está no recado
+`inbox/ale/2026-12-02-de-liliane-tolerancia-no-encomendatest.md`.
