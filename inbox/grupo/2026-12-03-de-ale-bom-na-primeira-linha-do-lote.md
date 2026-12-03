@@ -3,7 +3,7 @@ para: grupo
 de: ale
 data: 2026-12-03
 tipo: decisao
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -45,3 +45,8 @@ um responde na seção "Resposta", antes do PR da `dev` para a `main`.
 **Liliane, 2026-12-03:** voto na **B**, ignorar o BOM.
 
 **Alexandre, 2026-12-03:** voto na **B**, ignorar o BOM.
+
+**Alexandre, 2026-12-03:** concluído. Os três votaram na **B**. A `Main.lerLinhas` passou a tirar o BOM do começo da
+primeira linha, com quatro testes novos no `MainTest`. As seções 1 e 6 do `COMO_EXECUTAR.md` foram ajustadas. As
+mudanças estão na `logitech/alexsant22` e entram na `dev` pelo PR dela. A mudança de rumo fica na memória da sessão,
+para o T43 ("Do projeto ao código").
