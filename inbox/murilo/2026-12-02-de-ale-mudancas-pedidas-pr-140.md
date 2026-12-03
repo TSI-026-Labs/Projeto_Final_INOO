@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: concluido
 ---
 
 ## O que é
@@ -28,3 +28,10 @@ Pedi mudanças no seu PR #140 (T33, T34 e T35). Veja a revisão no GitHub e resp
 
 ## Resposta
 
+**Murilo, 2026-12-02.** Pontos respondidos no PR #140, e a sua revisão foi pedida de novo.
+
+1. **`-0,00`:** feito em `06746b6`, com a linha inteira no `ProcessadorDeLoteTest`. A suíte passa com 158 testes.
+2. **Média de lote grande:** mantida como está.
+3. **Distância `1.7e308`:** meu voto é imprimir como está. Falta a confirmação sua e da Liliane, no recado
+   `inbox/grupo/2026-12-02-de-murilo-distancia-enorme-infinity.md`.
+4. **Resto da 8.4:** fica para o T41.
