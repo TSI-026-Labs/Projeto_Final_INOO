@@ -3,7 +3,7 @@ para: liliane
 de: murilo
 data: 2026-12-02
 tipo: tarefa
-status: pendente
+status: aceito
 prazo: 2026-12-03
 ---
 
@@ -26,3 +26,9 @@ perfis para constantes `static final` com nome. Pode fazer?
 - **T39:** já pode começar, porque dependia do #133.
 
 ## Resposta
+
+**Liliane, 2026-12-03:** feito na `logitech/lilianeperim-ifsp`. `Economico`, `Rapido` e `Ecologico` agora têm as
+constantes `private static final` `MULTIPLICADOR_FRETE`, `MULTIPLICADOR_TEMPO` e `MULTIPLICADOR_CO2`, com os mesmos
+valores. Os 162 testes passam e o stress test (`lote/entrada.txt`) bate com a `saida_esperada.txt`. Vai num PR pequeno
+à parte; fecho este recado quando ele for mesclado. Os modais (`Rodoviario`, `Aereo`, `Aquaviario`) também devolvem
+literais nas etapas: fica para o grupo decidir se entram no mesmo ajuste.
