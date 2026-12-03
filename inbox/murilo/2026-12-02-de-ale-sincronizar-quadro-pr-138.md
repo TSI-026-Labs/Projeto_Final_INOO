@@ -1,0 +1,23 @@
+---
+para: murilo
+de: ale
+data: 2026-12-02
+tipo: tarefa
+status: pendente
+prioridade: normal
+---
+
+## O que é
+
+Rode o `/sincronizar-quadro`: abri o PR #138 (T38) para a `dev`.
+
+## Contexto
+
+- PR: [#138](https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/138), "T38: testes de borda da validação
+  conferidos com a 8.3". Revisores: você e a Liliane.
+- Só o `InterpretadorDeLinhaTest` mudou: um caso novo (`x;RODOVIARIO;10;10;A;B;ECONOMICO` → `LINHA<n>`), mais valores
+  da `Encomenda` conferidos e a `confereRejeicao` com o número físico. O `FabricaDeCodigosTest` já cobria a 8.3.
+- As linhas completas de saída (inclusive o `-0.0` que deve sair `0,00`) continuam no T34 e no T41.
+
+## Resposta
+
