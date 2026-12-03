@@ -17,7 +17,12 @@ public class InterpretadorDeLinhaTest {
     private static final int LINHA = 9;
 
     private void confereRejeicao(String linha, String identificador, String motivo) {
-        LinhaInterpretada resultado = new InterpretadorDeLinha().interpretar(linha, LINHA);
+        confereRejeicao(linha, LINHA, identificador, motivo);
+    }
+
+    // Recebe o número físico quando o caso confere o LINHA<n>.
+    private void confereRejeicao(String linha, int numeroFisico, String identificador, String motivo) {
+        LinhaInterpretada resultado = new InterpretadorDeLinha().interpretar(linha, numeroFisico);
 
         assertFalse(resultado.ehValida());
         assertFalse(resultado.ehEmBranco());
@@ -101,10 +106,7 @@ public class InterpretadorDeLinhaTest {
 
     @Test
     public void todosOsProblemasSaiFormatoComLinhaN() {
-        LinhaInterpretada resultado = new InterpretadorDeLinha().interpretar("x;ZZZ;-1;-1;;;ECONOMICO", 12);
-
-        assertEquals("LINHA12", resultado.getRejeicao().getIdentificador());
-        assertEquals("formato invalido", resultado.getRejeicao().getMotivo());
+        confereRejeicao("x;ZZZ;-1;-1;;;ECONOMICO", 12, "LINHA12", "formato invalido");
     }
 
     @Test
@@ -141,10 +143,13 @@ public class InterpretadorDeLinhaTest {
 
     @Test
     public void textoSemSeparadorSaiLinhaN() {
-        LinhaInterpretada resultado = new InterpretadorDeLinha().interpretar("abc", 4);
+        confereRejeicao("abc", 4, "LINHA4", "formato invalido");
+    }
 
-        assertEquals("LINHA4", resultado.getRejeicao().getIdentificador());
-        assertEquals("formato invalido", resultado.getRejeicao().getMotivo());
+    // Só o ID está errado: o resto da linha é válido, e mesmo assim sai LINHA<n> (6.1).
+    @Test
+    public void idNaoInteiroSaiLinhaN() {
+        confereRejeicao("x;RODOVIARIO;10;10;A;B;ECONOMICO", 3, "LINHA3", "formato invalido");
     }
 
     @Test
@@ -232,8 +237,13 @@ public class InterpretadorDeLinhaTest {
         Encomenda encomenda = confereValida("  7 ; RODOVIARIO ; 10 ; 10 ; A ; B ; ECONOMICO ");
 
         assertEquals(7, encomenda.getId());
+        assertEquals(10, encomenda.getPeso(), TOLERANCIA);
+        assertEquals(10, encomenda.getDistancia(), TOLERANCIA);
         assertEquals("A", encomenda.getOrigem());
         assertEquals("B", encomenda.getDestino());
+        // Os códigos com espaço viram o modal e o perfil certos: RODOVIARIO dá 1700 (8.2) e ECONOMICO multiplica por 0,85.
+        assertEquals(1700.00, encomenda.getModal().freteBase(500, 1000), TOLERANCIA);
+        assertEquals(85, encomenda.getPerfilPedido().aplicarFrete(BASE), TOLERANCIA);
     }
 
     // Bordas de valor (8.3 e 6.1)
@@ -255,6 +265,7 @@ public class InterpretadorDeLinhaTest {
     public void distanciaZeroEhValida() {
         Encomenda encomenda = confereValida("7;AQUAVIARIO;2000;0;A;B;ECONOMICO");
 
+        assertEquals(2000, encomenda.getPeso(), TOLERANCIA);
         assertEquals(0, encomenda.getDistancia(), TOLERANCIA);
     }
 
