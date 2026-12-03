@@ -25,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 // Casos da 8.5 (status e posição) e o perfil vigente inicial (T31); troca de perfil, cálculo atual e simulação (T28);
-// interessados e avisos do Transporte (T32). A sequência da 8.7 fica no AvisosTest (T40).
+// interessados e avisos do Transporte (T32); tabela da 8.6 com os valores da 8.2 e o exemplo percorrido da 6.2 (T39).
+// A sequência da 8.7 fica no AvisosTest (T40).
 public class TransporteTest {
     private static final double TOLERANCIA = 1e-9;
 
@@ -259,12 +260,15 @@ public class TransporteTest {
     }
 
     @Test
-    public void trocaParaOProprioPerfilVigenteEAceita() {
+    public void trocaParaOProprioPerfilVigenteEAceitaSemMudarValoresNemAvisar() {
         Perfil pedido = new Economico();
         Transporte transporte = new Transporte(this.novaEncomenda(pedido));
+        CentralDeControle central = this.assinarCentral(transporte);
 
         assertTrue(transporte.trocarPerfil(pedido));
         assertSame(pedido, transporte.getPerfilVigente());
+        this.confereValores(1445.00, 23.33, 31.00, transporte.calcularAtual());
+        assertTrue(central.getLog().isEmpty());
     }
 
     @Test
@@ -333,6 +337,134 @@ public class TransporteTest {
             // Esperado: o fail acima só roda se a exceção não vier.
         }
         assertSame(pedido, transporte.getPerfilVigente());
+    }
+
+    // ---------- 8.6 Troca de perfil e simulação, com os valores da 8.2 (T39) ----------
+
+    private void confereValores(double frete, double tempo, double co2, ResultadoCalculo resultado) {
+        assertEquals(frete, resultado.getFrete(), TOLERANCIA);
+        assertEquals(tempo, resultado.getTempo(), TOLERANCIA);
+        assertEquals(co2, resultado.getCo2(), TOLERANCIA);
+    }
+
+    @Test
+    public void calcularAtualComecaComOPerfilPedido() {
+        Transporte transporte = this.novoTransporte();
+
+        this.confereValores(1445.00, 23.33, 31.00, transporte.calcularAtual());
+    }
+
+    @Test
+    public void trocaParaRapidoEmAguardandoMudaOsValoresAtuais() {
+        Transporte transporte = this.novoTransporte();
+
+        assertTrue(transporte.trocarPerfil(new Rapido()));
+        this.confereValores(2380.00, 14.93, 35.65, transporte.calcularAtual());
+    }
+
+    @Test
+    public void trocaParaEcologicoEmTransitoMudaOsValoresAtuais() {
+        Transporte transporte = this.novoTransporte();
+        assertTrue(transporte.iniciarTransito());
+
+        assertTrue(transporte.trocarPerfil(new Ecologico()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+    }
+
+    // O vigente antes da entrega é ECOLOGICO, e não o pedido: o teste distingue "não muda" de "volta ao pedido".
+    @Test
+    public void trocaRejeitadaEmEntregueNaoMudaOsValoresAtuais() {
+        Transporte transporte = this.novoTransporte();
+        assertTrue(transporte.trocarPerfil(new Ecologico()));
+        assertTrue(transporte.iniciarTransito());
+        assertTrue(transporte.entregar());
+
+        assertFalse(transporte.trocarPerfil(new Rapido()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+    }
+
+    @Test
+    public void simularRapidoDevolveOsValoresDeleENaoMudaOsAtuais() {
+        Transporte transporte = this.novoTransporte();
+
+        this.confereValores(2380.00, 14.93, 35.65, transporte.simular(new Rapido()));
+        this.confereValores(1445.00, 23.33, 31.00, transporte.calcularAtual());
+    }
+
+    @Test
+    public void simularEPermitidoEmEntregue() {
+        Transporte transporte = this.transporteEntregue();
+
+        this.confereValores(1870.00, 20.53, 21.70, transporte.simular(new Ecologico()));
+        this.confereValores(1445.00, 23.33, 31.00, transporte.calcularAtual());
+        assertEquals("ENTREGUE", transporte.getStatus().getNome());
+    }
+
+    // 8.6: o perfil não é status nem posição, então nem a simulação nem a troca avisam alguém.
+    @Test
+    public void simularNaoAvisaNinguem() {
+        Transporte transporte = this.novoTransporte();
+        CentralDeControle central = this.assinarCentral(transporte);
+
+        transporte.simular(new Rapido());
+        transporte.simular(new Ecologico());
+
+        assertTrue(central.getLog().isEmpty());
+    }
+
+    // 8.6: o perfil vigente é atributo de instância do Transporte, e não static.
+    @Test
+    public void trocarOPerfilDeUmTransporteNaoMudaOutroDaMesmaEncomenda() {
+        Perfil pedido = new Economico();
+        Encomenda encomenda = this.novaEncomenda(pedido);
+        Transporte primeiro = new Transporte(encomenda);
+        Transporte segundo = new Transporte(encomenda);
+
+        assertTrue(primeiro.trocarPerfil(new Rapido()));
+
+        assertSame(pedido, segundo.getPerfilVigente());
+        this.confereValores(1445.00, 23.33, 31.00, segundo.calcularAtual());
+        this.confereValores(2380.00, 14.93, 35.65, primeiro.calcularAtual());
+    }
+
+    // Exemplo percorrido da 6.2, linha a linha, no mesmo transporte. Só as linhas 3 e 6 (status) avisam; as linhas 2,
+    // 4, 5, 7 e 8 (perfil) não avisam ninguém, e na linha 6 a auditoria soma o CO₂ do ECOLOGICO vigente (21,70).
+    @Test
+    public void exemploPercorridoDaSecao62() {
+        Transporte transporte = this.novoTransporte();
+        CentralDeControle central = this.assinarCentral(transporte);
+        AuditoriaAmbiental auditoria = new AuditoriaAmbiental();
+        transporte.adicionarInteressadoEmStatus(auditoria);
+        this.confereValores(1445.00, 23.33, 31.00, transporte.calcularAtual());
+
+        assertTrue(transporte.trocarPerfil(new Rapido()));
+        this.confereValores(2380.00, 14.93, 35.65, transporte.calcularAtual());
+        assertEquals(0, central.getLog().size());
+
+        assertTrue(transporte.iniciarTransito());
+        this.confereValores(2380.00, 14.93, 35.65, transporte.calcularAtual());
+        assertEquals(1, central.getLog().size());
+
+        assertTrue(transporte.trocarPerfil(new Ecologico()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+
+        this.confereValores(2380.00, 14.93, 35.65, transporte.simular(new Rapido()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+        assertEquals(1, central.getLog().size());
+
+        assertTrue(transporte.entregar());
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+        assertEquals(2, central.getLog().size());
+        assertEquals(21.70, auditoria.getCo2Auditado(), TOLERANCIA);
+
+        assertFalse(transporte.trocarPerfil(new Rapido()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+
+        this.confereValores(1445.00, 23.33, 31.00, transporte.simular(new Economico()));
+        this.confereValores(1870.00, 20.53, 21.70, transporte.calcularAtual());
+        assertEquals("ENTREGUE", transporte.getStatus().getNome());
+        assertEquals(2, central.getLog().size());
+        assertEquals(21.70, auditoria.getCo2Auditado(), TOLERANCIA);
     }
 
     // ---------- Interessados e avisos (T32; a sequência completa da 8.7 fica no AvisosTest, T40) ----------
