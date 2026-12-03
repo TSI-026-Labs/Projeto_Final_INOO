@@ -1,16 +1,24 @@
 package br.edu.ifsp.logitech.model.transporte;
 
+import br.edu.ifsp.logitech.model.aviso.Aviso;
+import br.edu.ifsp.logitech.model.aviso.interfaces.InteressadoEmPosicao;
+import br.edu.ifsp.logitech.model.aviso.interfaces.InteressadoEmStatus;
 import br.edu.ifsp.logitech.model.calculo.ResultadoCalculo;
 import br.edu.ifsp.logitech.model.calculo.interfaces.Perfil;
 import br.edu.ifsp.logitech.model.status.Aguardando;
 import br.edu.ifsp.logitech.model.status.Status;
 
-// As duas listas de interessados, adicionar e remover, e o envio do Aviso entram com o T32 (PENDENTE abaixo).
+import java.util.ArrayList;
+import java.util.List;
+
+// 5.2.4: o transporte é o sujeito do Observer. Conhece só as duas interfaces, nunca as classes dos interessados.
 public class Transporte {
     private Encomenda encomenda;
     private Status status;
     private Posicao posicao;
     private Perfil perfilVigente;
+    private List<InteressadoEmStatus> interessadosEmStatus = new ArrayList<>();
+    private List<InteressadoEmPosicao> interessadosEmPosicao = new ArrayList<>();
 
     public Transporte(Encomenda encomenda) {
         this.encomenda = encomenda;
@@ -34,7 +42,7 @@ public class Transporte {
             return false;
         }
         this.status = proximo;
-        // PENDENTE (T32): montar o Aviso com o status novo e avisar os interessados em status.
+        this.avisarMudancaDeStatus();
         return true;
     }
 
@@ -48,7 +56,7 @@ public class Transporte {
             return true;
         }
         this.posicao = nova;
-        // PENDENTE (T32): montar o Aviso com a posição nova e avisar os interessados em posição.
+        this.avisarMudancaDePosicao();
         return true;
     }
 
@@ -72,6 +80,50 @@ public class Transporte {
 
     public ResultadoCalculo calcularAtual() {
         return this.encomenda.calcular(this.perfilVigente);
+    }
+
+    // 6.3, decisão 7: ignora o null e o interessado que já está na lista. O contains compara o próprio objeto, porque
+    // os interessados não sobrescrevem equals; assim ninguém recebe o mesmo aviso duas vezes.
+    public void adicionarInteressadoEmStatus(InteressadoEmStatus interessado) {
+        if (interessado == null || this.interessadosEmStatus.contains(interessado)) {
+            return;
+        }
+        this.interessadosEmStatus.add(interessado);
+    }
+
+    public void removerInteressadoEmStatus(InteressadoEmStatus interessado) {
+        this.interessadosEmStatus.remove(interessado);
+    }
+
+    public void adicionarInteressadoEmPosicao(InteressadoEmPosicao interessado) {
+        if (interessado == null || this.interessadosEmPosicao.contains(interessado)) {
+            return;
+        }
+        this.interessadosEmPosicao.add(interessado);
+    }
+
+    public void removerInteressadoEmPosicao(InteressadoEmPosicao interessado) {
+        this.interessadosEmPosicao.remove(interessado);
+    }
+
+    // 6.3, decisões 4 e 5: o estado já mudou, e um único aviso vai para todos, com o CO₂ do perfil vigente (2.1.4).
+    // 6.3, decisão 6: percorre uma cópia da lista, para um interessado poder se remover dentro do statusMudou.
+    private void avisarMudancaDeStatus() {
+        Aviso aviso = this.montarAviso();
+        for (InteressadoEmStatus interessado : new ArrayList<>(this.interessadosEmStatus)) {
+            interessado.statusMudou(aviso);
+        }
+    }
+
+    private void avisarMudancaDePosicao() {
+        Aviso aviso = this.montarAviso();
+        for (InteressadoEmPosicao interessado : new ArrayList<>(this.interessadosEmPosicao)) {
+            interessado.posicaoMudou(aviso);
+        }
+    }
+
+    private Aviso montarAviso() {
+        return new Aviso(this.encomenda.getId(), this.status, this.posicao, this.calcularAtual().getCo2());
     }
 
     public boolean temPosicao() {
