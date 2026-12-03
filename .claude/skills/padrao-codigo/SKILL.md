@@ -258,12 +258,32 @@ O código dos slides é didático. Nestes pontos, o LogiTech **não** segue o sl
   que o `src` compila sem ele é o `javac` abaixo.
 - **Terminal** (dentro de `LogiTech/`; no Linux ou no macOS, trocar `;` por `:` no classpath):
   ```
-  javac -encoding UTF-8 -d out <todos os .java de src>
-  javac -encoding UTF-8 -cp "out;lib/junit-platform-console-standalone-1.14.5.jar" -d out-test <todos os .java de test>
-  java -jar lib/junit-platform-console-standalone-1.14.5.jar execute --class-path "out;out-test" --scan-class-path
+  javac -encoding UTF-8 -d out-terminal <todos os .java de src>
+  javac -encoding UTF-8 -cp "out-terminal;lib/junit-platform-console-standalone-1.14.5.jar" -d out-test <todos os .java de test>
+  java -jar lib/junit-platform-console-standalone-1.14.5.jar execute --class-path "out-terminal;out-test" --scan-class-path
   ```
-  O primeiro `javac`, só do `src` e sem o JAR, confere que o código de produção não depende do JUnit. O `out/` e o
-  `out-test/` estão no `.gitignore`.
+  No Git Bash, o mesmo comando com a lista de arquivos já montada e a limpeza antes:
+  ```sh
+  rm -rf out-terminal out-test
+  javac -encoding UTF-8 -d out-terminal $(find src -name "*.java")
+  javac -encoding UTF-8 -cp "out-terminal;lib/junit-platform-console-standalone-1.14.5.jar" -d out-test $(find test -name "*.java")
+  java -jar lib/junit-platform-console-standalone-1.14.5.jar execute --class-path "out-terminal;out-test" --scan-class-path
+  ```
+  O primeiro `javac`, só do `src` e sem o JAR, confere que o código de produção não depende do JUnit. As classes
+  compiladas ficam fora do git (`*.class` e `out-test/` no `.gitignore`).
+
+  Se o Git Bash responder `javac: command not found`, o JDK não está no PATH dele. Isso acontece quando o JDK foi
+  instalado só pelo IntelliJ. Basta pôr a pasta `bin` do JDK no PATH antes dos comandos. O caminho abaixo é o padrão do
+  IntelliJ, e o "Project Structure" mostra onde está o JDK em cada máquina:
+  ```sh
+  export PATH="$HOME/.jdks/openjdk-26.0.2/bin:$PATH"
+  ```
+
+  **Nunca apagar a `LogiTech/out`** (`rm -rf out`, `Remove-Item out` ou parecido). A `out/vscode` dentro dela é a
+  saída do compilador do VS Code (`java.project.outputPath` no `.vscode/settings.json`), e apagá-la quebra os testes do
+  Test Explorer até o "Java: Rebuild Projects". Para limpar, apagar só a `out-terminal` e a `out-test`. O erro já se
+  repetiu cinco vezes (`docs/relatorio_ia_notas.md`, T22 a PR #153). A `out` só aparece nos comandos da banca
+  (`COMO_EXECUTAR.md` e `executar.cmd`), que compilam por cima sem apagar nada.
 
 ## Conferência antes de entregar o código
 
