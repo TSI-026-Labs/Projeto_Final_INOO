@@ -1,0 +1,36 @@
+---
+para: grupo
+de: ale
+data: 2026-12-03
+tipo: decisao
+status: pendente
+prazo: 2026-12-04
+---
+
+## O que é
+
+Decidir o que fazer quando a base vem salva em **UTF-8 com BOM**. Hoje a primeira encomenda dessa base é rejeitada.
+As opções são deixar como está, já que o `COMO_EXECUTAR.md` avisa a banca, ou mudar o código para ignorar o BOM. Cada
+um responde na seção "Resposta", antes do PR da `dev` para a `main`.
+
+## Contexto
+
+- **Caso:** um arquivo com BOM começa com o caractere invisível `﻿`. Na primeira linha, o ID vira `﻿1`. O
+  `trim` não remove esse caractere, então o `Integer.parseInt` falha. Testei na revisão do
+  [PR #146](https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/146):
+  `<BOM>1;RODOVIARIO;500;1000;A;B;ECONOMICO` dá `REJEITADA;LINHA1;formato invalido` e
+  `RELATORIO;0,00;0,00;0,00;0;1`, no lugar de `VALIDA;1;1445,00;23,33;31,00`. O lote segue normalmente: só a primeira
+  linha é afetada, e nenhuma exceção escapa.
+- **O que já existe:** a seção 6 do `docs/COMO_EXECUTAR.md` (PR #146) pede à banca que salve a base em UTF-8 sem BOM e
+  avisa do efeito.
+- **Risco:** se a base secreta vier com BOM, a primeira encomenda e o `RELATORIO` saem diferentes do esperado no
+  stress test, mesmo com o cálculo certo. Alguns editores do Windows salvam com BOM.
+- **Opção A, deixar como está:** nada muda no código. Segue a RN 10 ao pé da letra (`trim` e `parseInt`), e o
+  documento avisa a banca.
+- **Opção B, ignorar o BOM:** na camada de entrada, tirar o `﻿` do começo da primeira linha antes de interpretar.
+  O lugar seria a `Main.lerLinhas` ou o `InterpretadorDeLinha`, a combinar. É uma mudança pequena, com um teste novo.
+  Mas cria uma regra que o enunciado não tem, e por isso entra em "Do projeto ao código" (regra 5 do `CLAUDE.md`). Se
+  for aprovada, o aviso da seção 6 do `COMO_EXECUTAR.md` precisa mudar.
+
+## Resposta
+
