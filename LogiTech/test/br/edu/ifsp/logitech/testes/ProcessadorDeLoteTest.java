@@ -67,6 +67,19 @@ public class ProcessadorDeLoteTest {
         assertEquals("RELATORIO;3870,50;79,87;98,20;2;1", saida.get(3));
     }
 
+    // 8.3, com a linha inteira: a distância -0.0 é válida, e o CO2 -0.0 tem de sair 0,00, também no relatório.
+    @Test
+    public void distanciaZeroNegativaSaiSemSinal() {
+        List<String> linhas = new ArrayList<>();
+        linhas.add("7;RODOVIARIO;10;-0.0;A;B;ECONOMICO");
+
+        List<String> saida = new ProcessadorDeLote().processar(linhas);
+
+        assertEquals(2, saida.size());
+        assertEquals("VALIDA;7;3,40;2,50;0,00", saida.get(0));
+        assertEquals("RELATORIO;3,40;2,50;0,00;1;0", saida.get(1));
+    }
+
     @Test
     public void cadaLoteComecaComORelatorioZerado() {
         ProcessadorDeLote processador = new ProcessadorDeLote();
