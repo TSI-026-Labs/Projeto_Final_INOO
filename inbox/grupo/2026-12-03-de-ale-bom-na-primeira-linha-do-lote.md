@@ -43,3 +43,5 @@ um responde na seção "Resposta", antes do PR da `dev` para a `main`.
   código" (T43). O código só muda depois dos três votos.
 
 **Liliane, 2026-12-03:** voto na **B**, ignorar o BOM.
+
+**Alexandre, 2026-12-03:** voto na **B**, ignorar o BOM.
