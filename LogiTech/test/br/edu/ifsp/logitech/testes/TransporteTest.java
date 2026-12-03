@@ -353,7 +353,8 @@ public class TransporteTest {
         assertEquals("Encomenda 1: status EM_TRANSITO", cliente.getMensagens().get(0));
     }
 
-    // 2.1.4: o aviso leva o CO₂ calculado com o perfil vigente (31,00 no ECONOMICO, encomenda da 8.6).
+    // 2.1.4 e RN 8: o aviso leva o CO₂ do perfil vigente. Pedida em ECONOMICO (31,00) e trocada para RAPIDO antes da
+    // entrega, a encomenda da 8.6 tem de chegar à auditoria com 35,65 (passo 6 da 8.7), e não com o 31,00 do pedido.
     @Test
     public void entregaAvisaAAuditoriaComOCo2DoPerfilVigente() {
         Transporte transporte = this.novoTransporte();
@@ -362,9 +363,10 @@ public class TransporteTest {
 
         assertTrue(transporte.iniciarTransito());
         assertEquals(0, auditoria.getCo2Auditado(), TOLERANCIA);
+        assertTrue(transporte.trocarPerfil(new Rapido()));
         assertTrue(transporte.entregar());
 
-        assertEquals(31.00, auditoria.getCo2Auditado(), TOLERANCIA);
+        assertEquals(35.65, auditoria.getCo2Auditado(), TOLERANCIA);
     }
 
     // 6.3, casos de borda: ENTREGUE só é alcançado uma vez, então a auditoria soma no máximo uma vez por transporte.
