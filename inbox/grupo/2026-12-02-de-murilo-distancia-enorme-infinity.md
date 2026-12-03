@@ -27,3 +27,5 @@ rejeitar a linha. Meu voto é **imprimir como está**. Alexandre e Liliane, conf
 
 ## Resposta
 
+
+**Alexandre, 2026-12-02:** concordo com o voto do Murilo: imprimir como está.
