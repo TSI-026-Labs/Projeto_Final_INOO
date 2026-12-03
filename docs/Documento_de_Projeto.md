@@ -13,7 +13,7 @@ Murilo Leandro dos Santos Silva
 </div>
 <div>
 <b style="font-size: 18pt;">SISTEMA LOGITECH</b><br><br>
-Documento de Projeto · Projeto Final, Etapa 1
+Documento de Projeto · Projeto Final, Etapa 2 (revisão da Etapa 1)
 </div>
 <div>
 Professor: Luiz Henrique Nunes
@@ -26,12 +26,14 @@ Araraquara<br>
 
 # Documento de Projeto: Sistema LogiTech
 
-**Disciplina:** Introdução à Orientação a Objetos (IFSP) · **Etapa 1** (entrega em 27/11, sem código)
+**Disciplina:** Introdução à Orientação a Objetos (IFSP) · **Etapa 1** (entrega em 27/11, sem código), revisado na
+**Etapa 2** (entrega em 04/12, seção 9)
 **Grupo:** Liliane, Murilo e Alexandre
 
 > **Documento oficial do grupo (desde 2026-11-10), versão de entrega da Etapa 1.** Este arquivo é a versão oficial do
 > Documento de Projeto. **Não pode ser apagado nem substituído por outro arquivo, apenas editado**, por PR. As
-> mudanças de rumo da Etapa 2 vão para a seção "Do projeto ao código".
+> mudanças de rumo da Etapa 2 estão na seção 9, "Do projeto ao código". As seções 1 a 8 ficam com o texto da Etapa 1,
+> e onde elas discordam do código vale a seção 9.
 >
 > Todas as seções foram escritas, revisadas e mergeadas na `dev` por PR:
 >
@@ -50,6 +52,7 @@ Araraquara<br>
 > | 7.9 a 7.12 Cenários de evolução 9 a 12 | T17 | Murilo | #69 |
 > | 7.13 Conferência dos 5 minutos | T18 | Liliane | #73 |
 > | 8. Plano de testes | T19 | Murilo | #20 |
+> | 9. Do projeto ao código (Etapa 2) | T43 | Alexandre | este PR |
 >
 > Várias seções receberam ajustes em PRs posteriores (por exemplo, #58 e #69); o histórico completo está no
 > GitHub.
@@ -2839,3 +2842,207 @@ encomenda de exemplo da 8.6, com os três interessados assinando.
 | Stress test: peso zero, distância zero, distâncias grandes, lista vazia, entradas inválidas (ET 8.1) | 8.3 e 8.4 | `InterpretadorDeLinhaTest`, `ProcessadorDeLoteTest` e o nível do lote (T41) |
 | Nenhuma exceção não tratada (ET 8.1) | 8.4 | `ProcessadorDeLoteTest` |
 | Novo modal ou perfil sem reescrever a lógica (ET 3.2) | 8.1 (testes de regressão) | Todos |
+
+## 9. Do projeto ao código
+
+Esta seção é a revisão da Etapa 2 (ET 7, item 3). Ela lista cada ponto em que o código entregue se afasta do que as
+seções 1 a 8 decidiram na Etapa 1, com o motivo. **As seções 1 a 8 continuam com o texto da Etapa 1**, para a
+comparação ficar visível: onde elas e o código discordam, vale o que está aqui.
+
+### 9.1 Como a lista foi montada
+
+- **Fonte:** as mudanças de rumo anotadas nas memórias das sessões (`memory/`) e nas descrições dos PRs, conforme a
+  regra 5 do `CLAUDE.md`.
+- **Conferência:** cada item foi conferido no código da `dev` depois do T36 (PR #167), que revisou as 33 classes
+  contra a skill `/padrao-codigo`. As mudanças que só existiram durante a implementação, e não ficaram no código
+  final, estão separadas na 9.4.
+- **O que não entra:** um método `private` ou uma constante que só detalha o que o catálogo descreve, sem mudar o
+  contrato público, aparece aqui só quando o grupo pediu o registro (9.3.7).
+
+### 9.2 Resumo
+
+| # | O que mudou | Onde o Documento diz outra coisa | PR |
+|---|---|---|---|
+| 9.3.1 | Código em pacotes, organizado em MVC | 2.2 (sem pacotes) e o comando `java Main` | #79, #90 |
+| 9.3.2 | Testes em `br.edu.ifsp.logitech.testes`, JUnit em `LogiTech/lib` | 8.1 (pacote e pasta `testes`) | #79, #90 |
+| 9.3.3 | `Main.lerLinhas(Scanner)` público | 2.2.6 (a `Main` só tem o `main`) | #93 |
+| 9.3.4 | O BOM do início da base é ignorado | 7.13 (a primeira linha sairia rejeitada) | #153 |
+| 9.3.5 | Constantes com nome nos três modais | 2.2.1 ("nenhum próprio", "devolvendo um número") | #167 |
+| 9.3.6 | Constante `KG_POR_TONELADA` em `Modal` | 2.2.1 e 3.2 (só as duas constantes da sobretaxa) | #96 |
+| 9.3.7 | Privados e constantes do `InterpretadorDeLinha` e da `FabricaDeCodigos` | 2.2.6 e 3.6 | #102 |
+| 9.3.8 | ID `007` ou `+7` sai como `7` | 6.1, passo 4 (não diz como o ID é escrito) | #102 |
+| 9.3.9 | Arredondamento com `BigDecimal` e `HALF_UP` | 2.1.2 ("Em aberto"), 3.2 (nota) e 8.2 ("depende do T29") | #114 |
+| 9.3.10 | Frete `Infinity` impresso como está | 6.1 (caso não previsto) | #114, #140 |
+| 9.3.11 | `simular(null)` sem `Objects.requireNonNull` | 7.5, decisão 2 | #133 |
+| 9.3.12 | Pasta `LogiTech/lote/` com a base de exemplo e a saída esperada | não prevista | #145 |
+
+### 9.3 Divergências que ficaram no código
+
+#### 9.3.1 Pacotes e MVC
+
+- **Etapa 1:** o catálogo (2.2) lista os 33 tipos sem pacote, e o enunciado roda com `java Main < entrada.txt`.
+- **Código:** pacote base `br.edu.ifsp.logitech` (domínio `ifsp.edu.br` invertido, aula 6), dividido em MVC:
+  - `model.calculo`, `model.transporte`, `model.status`, `model.aviso` e `model.lote`, um por grupo de 2.2.1 a 2.2.5;
+  - `view`, com o `FormatadorDeSaida`;
+  - `controller`, com a camada de entrada (2.2.6, menos a `Main`);
+  - a `Main` no pacote base.
+
+  As interfaces ficam no subpacote `interfaces` do seu assunto (`model.calculo.interfaces.Perfil` e
+  `model.aviso.interfaces`), como o `produtos.interfaces` da Livraria. O comando de execução passa a ser
+  `java -cp out br.edu.ifsp.logitech.Main < lote/entrada.txt`, documentado no `docs/COMO_EXECUTAR.md` (ET 7, item 1).
+- **Por quê:** a aula 6 põe toda classe num pacote, e o MVC deixa visível a regra de que o núcleo não lê nem imprime:
+  o `model` não importa `view` nem `controller`.
+- **Alternativas descartadas:**
+  - a `Main` sem pacote, só para manter o `java Main` literal, contra a regra da aula 6;
+  - um `model` sem subpacotes, que junta umas 25 classes numa pasta;
+  - as interfaces no mesmo pacote das implementações, ou num `model.interfaces` único para as três.
+
+#### 9.3.2 Pacote e pasta dos testes
+
+- **Etapa 1 (8.1):** pacote `testes`, na pasta `LogiTech/test/testes`.
+- **Código:** pacote `br.edu.ifsp.logitech.testes`, na pasta `LogiTech/test/br/edu/ifsp/logitech/testes`. O JUnit 5
+  fica em `LogiTech/lib/` (`junit-platform-console-standalone`), ligado só aos testes no IntelliJ. O VS Code virou um
+  segundo ambiente, com o `LogiTech/executar.cmd` para compilar e rodar a `Main`.
+- **Por quê:** os testes seguem o mesmo pacote base do código. A pasta continua separada do `src`, como a 8.1 decidiu,
+  e os testes continuam usando só o que é `public`.
+- **Alternativa descartada:** o pacote `testes` solto, fora do pacote base.
+
+#### 9.3.3 A leitura da entrada fica em `Main.lerLinhas(Scanner)`
+
+- **Etapa 1 (2.2.6):** a `Main` tem só o `main(String[] args)`.
+- **Código:** `public static List<String> lerLinhas(Scanner entrada)` lê todas as linhas, inclusive as em branco, que
+  contam na numeração `LINHA<n>` (RN 11). O `main` só cria o `Scanner` do `System.in`, chama o `lerLinhas` e o
+  `ProcessadorDeLote` e imprime o que volta.
+- **Por quê:** o JUnit testa a leitura com `new Scanner("...")` (`MainTest`), sem trocar o `System.in`.
+- **Alternativa descartada:** deixar só o `main` e testar com `System.setIn` e `System.setOut`. A `Main` ficaria igual
+  ao catálogo, mas o teste seria mais difícil de explicar na defesa.
+
+#### 9.3.4 O BOM no início da base
+
+- **Etapa 1 (7.13, itens 1 e 3):** um `entrada.txt` com BOM (U+FEFF) tem a primeira linha rejeitada
+  (`REJEITADA;LINHA1;formato invalido`), porque o `trim` não remove o BOM. Por isso a base é salva sem BOM.
+- **Código:** o `lerLinhas` tira o BOM do começo da **primeira** linha, com `startsWith` e `substring`. Uma base
+  salva com BOM tem todas as encomendas aceitas.
+- **Por quê:** alguns editores do Windows salvam com BOM. Se a base secreta do stress test vier assim, a primeira
+  encomenda e o `RELATORIO` saem diferentes do esperado, mesmo com o cálculo certo (teste feito na revisão do PR
+  #146). Decisão dos três no recado `inbox/grupo/2026-12-03-de-ale-bom-na-primeira-linha-do-lote.md`
+  (opção B). É uma regra de leitura que o enunciado não tem (a RN 10 só fala em `trim` e `parseInt`), e só vale para
+  o BOM no início do arquivo.
+- **Alternativa descartada:** a opção A, deixar o código como estava e só avisar a banca no `COMO_EXECUTAR.md`.
+- **Correção da tabela da 7.13:** a linha do `Get-Content -Encoding UTF8` diz que "o BOM aparece sempre". Um teste
+  posterior no PowerShell 5.1 sem perfil (`powershell.exe -NoProfile`, revisão do PR #153) mostrou que não: com o
+  `$OutputEncoding` padrão (US-ASCII), o `Get-Content | java` não põe BOM. Ele aparecia no teste de 27/11 porque a
+  máquina da Liliane tem um perfil do PowerShell que configura UTF-8. O `Get-Content` continua desaconselhado, por
+  outro motivo: o `>` do PowerShell 5.1 grava a saída em UTF-16, e a comparação com a saída esperada acusa diferença
+  em todas as linhas (`COMO_EXECUTAR.md`, seção 1).
+
+#### 9.3.5 Constantes com nome nos modais
+
+- **Etapa 1:** a 1.3 pede "Constantes de cada modal, com nome próprio", mas a 2.2.1 diz que `Rodoviario`, `Aereo` e
+  `Aquaviario` não têm atributo próprio e que cada etapa devolve "um número da RN 2". As duas leituras cabiam.
+- **Código:** cada modal declara seis constantes `private static final` (`CUSTO_POR_KM`, `CUSTO_POR_KG`,
+  `VELOCIDADE`, `MANUSEIO`, `FATOR_EMISSAO`, `CAPACIDADE_MAXIMA`), e cada etapa devolve a sua. Os perfis seguem o
+  mesmo modelo desde o PR #148 (`MULTIPLICADOR_FRETE`, `MULTIPLICADOR_TEMPO`, `MULTIPLICADOR_CO2`). O "nenhum próprio"
+  da 2.2.1 continua certo para atributos de instância: os modais e os perfis seguem sem estado, e a `FabricaDeCodigos`
+  pode continuar compartilhando a mesma instância (2.2.6).
+- **Por quê:** a conferência da `/padrao-codigo` no T36 pede nenhum número mágico, e os perfis já tinham constantes.
+  Com os modais iguais, o padrão do projeto fica um só.
+- **Alternativa descartada:** a decisão inicial do T25 (PR #96), em que as etapas devolviam o número direto
+  (`return 1.50;`), como a 7.1 descreve ("escrever o `return` de cada etapa"). O nome do método dava o significado, e
+  o ferroviário ao vivo ficava mais curto.
+- **Efeito na defesa (7.1):** o `Ferroviario` passa a ter seis constantes, além das seis etapas. São seis linhas a mais
+  nos 5 minutos do cenário 1, e o ensaio (T45) deve ser feito já nesse estilo.
+
+#### 9.3.6 Constante `KG_POR_TONELADA` em `Modal`
+
+- **Etapa 1 (2.2.1 e diagrama 3.2):** `Modal` tem só as constantes `LIMITE_CARGA_PESADA_KG` e `FATOR_SOBRETAXA`.
+- **Código:** a terceira constante, `private static final double KG_POR_TONELADA = 1000`, fica no `co2Base`
+  (`peso / KG_POR_TONELADA`), porque a RN 3 dá o fator de emissão por tonelada.
+- **Por quê:** o `1000` solto na fórmula seria um número mágico (aula 6).
+- **Alternativa descartada:** escrever `/ 1000` direto na fórmula.
+
+#### 9.3.7 Privados e constantes da camada de entrada
+
+- **Etapa 1 (2.2.6 e 3.6):** o `InterpretadorDeLinha` tem só o `interpretar(linha, numeroFisico)`. A
+  `FabricaDeCodigos` devolve `-1` quando não acha o código, e o `existeModal` responde `indiceDoModal(codigo) >= 0`.
+- **Código:**
+  - `InterpretadorDeLinha`: os privados `ehInteiro`, `ehNumeroFinito` e `rejeitar`, as constantes dos motivos
+    (`MOTIVO_FORMATO` e as outras cinco), as posições dos campos (`CAMPO_ID` a `CAMPO_PERFIL`), `NUMERO_DE_CAMPOS`,
+    `MANTER_CAMPOS_VAZIOS` (o `-1` do `split`) e `PREFIXO_LINHA`;
+  - `FabricaDeCodigos`: a constante `NAO_ENCONTRADO` (`-1`), e o `existe*` compara `!= NAO_ENCONTRADO`.
+- **Por quê:** nenhum número mágico, e cada motivo da RN 6 escrito uma vez só. Os privados quebram o `interpretar` em
+  partes que se explicam na defesa. O separador `;` continua sem constante, num único `split`, como decidido na 4.2.
+
+#### 9.3.8 ID com zeros à esquerda ou sinal
+
+- **Etapa 1 (6.1, passo 4):** o identificador é o ID quando o primeiro campo é um inteiro. O texto não diz como o ID
+  é escrito na saída.
+- **Código:** o ID é convertido com `Integer.parseInt` e escrito como `int`. `007` e `+7` saem como `7`, tanto na
+  linha `VALIDA` quanto na `REJEITADA`. O teste `idComZerosOuSinalSaiComoInteiro` fixa o comportamento.
+- **Por quê:** a `Encomenda` guarda o ID como `int`, e a rejeição usa o mesmo valor convertido. Assim uma linha mostra
+  o mesmo identificador se for válida ou rejeitada.
+
+#### 9.3.9 Arredondamento com `BigDecimal` e `HALF_UP`
+
+- **Etapa 1:**
+  - a 2.1.2 deixa o método "Em aberto" (`BigDecimal` com `RoundingMode.HALF_UP`, ou `Math.round`);
+  - a nota do diagrama 3.2 diz que o método do `arredondar` fica com o T29;
+  - a 8.2 marca o caso 79,865 como "depende do T29".
+- **Código:** `BigDecimal.valueOf(valor).setScale(2, RoundingMode.HALF_UP)`, no único ponto da 2.1.2
+  (`ResultadoCalculo.arredondar`). O 79,865 sai 79,87, e o 1,005 sai 1,01. As casas decimais ficam na constante
+  pública `CASAS_DECIMAIS`.
+- **Por quê:** o `BigDecimal.valueOf` parte do valor decimal que o `double` representa, então o HALF_UP é exato. O
+  grupo decidiu no PR #114 (T29), com o "de acordo" do Alexandre na aprovação. O `RoundingMode` é um `enum` da
+  biblioteca: o projeto só proíbe **declarar** `enum`.
+- **Alternativa descartada:** `Math.round(valor * 100) / 100.0`, que dá 1,0 para 1,005 e 79,86 para 79,865.
+- **Complemento:** `Infinity` e `NaN` voltam do `arredondar` como vieram, porque o `BigDecimal` lançaria
+  `NumberFormatException` e derrubaria o lote (revisão do PR #114). Ver 9.3.10.
+
+#### 9.3.10 Frete `Infinity` numa distância enorme
+
+- **Etapa 1 (6.1):** a validação rejeita peso e distância que não são números finitos. O caso de uma distância
+  finita grande demais, cujo frete estoura o `double`, não aparece.
+- **Código:** `9;RODOVIARIO;1;1.7e308;A;B;ECONOMICO` é válida pela RN 6 e sai `VALIDA;9;Infinity;...`, e o custo total
+  do `RELATORIO` também vira `Infinity`. Nenhuma exceção acontece, e as outras linhas saem certas.
+- **Por quê:** rejeitar criaria uma regra que o enunciado não tem. Decisão dos três no recado
+  `inbox/grupo/2026-12-02-de-murilo-distancia-enorme-infinity.md`: imprimir como está.
+- **Alternativa descartada:** rejeitar a linha com um motivo da RN 6.
+
+#### 9.3.11 `simular(null)` sem `Objects.requireNonNull`
+
+- **Etapa 1 (7.5, decisão 2):** `simular(null)` lança `NullPointerException` logo na entrada, com
+  `Objects.requireNonNull`.
+- **Código:** o `Transporte.simular` repassa o perfil para `encomenda.calcular(perfil)`, e a exceção sai da primeira
+  chamada ao perfil (`perfil.aplicarFrete`). O resultado é o mesmo: `NullPointerException`, sem mudar o perfil vigente
+  nem avisar ninguém, como fixa o teste `simularComNullLancaNullPointerExceptionSemTrocarOVigente`.
+- **Por quê:** o `Objects` não aparece nos slides, e a consulta ao professor sobre ele continua em aberto (9.5).
+- **Situação:** se o professor aprovar, entra uma linha `Objects.requireNonNull(perfil)` no começo do `simular`.
+
+#### 9.3.12 Pasta `LogiTech/lote/`
+
+- **Etapa 1:** o Documento não define onde fica a base de exemplo.
+- **Código:** `LogiTech/lote/entrada.txt` e `LogiTech/lote/saida_esperada.txt` (T41). O `COMO_EXECUTAR.md` roda o lote
+  a partir dela e compara a saída obtida com a esperada.
+- **Por quê:** a banca tem uma base pronta para o stress test, e a comparação mostra que o gabarito sai igual.
+
+### 9.4 Mudanças só na ordem da implementação
+
+Estes pontos se afastaram do plano durante a Etapa 2, mas o código final segue o Documento:
+
+| O que aconteceu | Como terminou |
+|---|---|
+| A `Encomenda` entrou sem o `calcular(perfil)` (PR #96), porque o `ResultadoCalculo` era de outro cartão (T29) | O `calcular` entrou com o T29 (PR #114), como na 2.1.3 |
+| O `ProcessadorDeLote` nasceu na T22 como esqueleto que devolvia as linhas (PR #93), para a `Main` já ficar na forma final | O `processar` completo entrou com o T33 a T35 (PR #140) |
+| As listas de interessados do `Transporte` e o envio do `Aviso` passaram do T31 para o T32, porque dependiam das interfaces do T32 | Entraram com o T32 (PR #151), como na 6.3 |
+| Os perfis e os modais devolviam números soltos | Constantes nos perfis (PR #148) e nos modais (PR #167, 9.3.5) |
+
+### 9.5 Ainda em aberto com o professor
+
+Em 03/12, estas consultas continuam sem resposta. O código segue o que o grupo decidiu enquanto isso:
+
+| Recurso | Onde | Situação no código |
+|---|---|---|
+| `final` em método | 2.1.1 | Não usado. A fórmula de `Modal` fica protegida pela combinação descrita na 2.1.1 |
+| `BigDecimal` e `RoundingMode` | 2.1.2 | Usados, por decisão do grupo (9.3.9) |
+| `Objects.requireNonNull` | 3.7, decisão 5, e 7.5 | Usado nos construtores `(Encomenda)` e `(Rejeicao)` da `LinhaInterpretada`. Se o professor recusar, sai junto com os testes `encomendaNulaLancaExcecao` e `rejeicaoNulaLancaExcecao`. Não usado no `simular` (9.3.11) |
+| JUnit 5 | 8.1 | Usado. O professor foi avisado no T21 |
