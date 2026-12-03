@@ -1,0 +1,49 @@
+VALIDA;1;1445,00;23,33;31,00
+VALIDA;2;7350,00;5,80;346,15
+VALIDA;3;2425,50;136,40;67,20
+VALIDA;4;267,75;30,00;0,00
+VALIDA;5;467,50;4,58;6,20
+VALIDA;6;491,23;4,58;6,21
+REJEITADA;LINHA9;formato invalido
+REJEITADA;10;formato invalido
+REJEITADA;11;formato invalido
+REJEITADA;12;formato invalido
+REJEITADA;13;formato invalido
+REJEITADA;14;codigo inexistente
+REJEITADA;LINHA15;formato invalido
+REJEITADA;LINHA16;formato invalido
+REJEITADA;LINHA17;formato invalido
+REJEITADA;LINHA18;formato invalido
+REJEITADA;19;formato invalido
+REJEITADA;20;formato invalido
+REJEITADA;21;formato invalido
+REJEITADA;22;formato invalido
+REJEITADA;23;formato invalido
+REJEITADA;24;codigo inexistente
+REJEITADA;25;codigo inexistente
+REJEITADA;26;codigo inexistente
+REJEITADA;27;codigo inexistente
+REJEITADA;28;rota invalida
+REJEITADA;29;rota invalida
+REJEITADA;30;peso invalido
+REJEITADA;31;peso invalido
+REJEITADA;32;peso invalido
+REJEITADA;33;distancia invalida
+REJEITADA;34;capacidade excedida
+REJEITADA;35;capacidade excedida
+REJEITADA;LINHA36;formato invalido
+REJEITADA;37;codigo inexistente
+REJEITADA;38;rota invalida
+REJEITADA;39;peso invalido
+REJEITADA;40;distancia invalida
+VALIDA;42;11191,95;7,52;30,10
+VALIDA;43;3,40;2,50;0,00
+VALIDA;44;352,75;2,71;0,62
+VALIDA;45;16,15;2,71;0,01
+VALIDA;46;15,47;2,71;0,00
+VALIDA;47;16,15;2,71;0,01
+VALIDA;48;16,15;2,71;0,01
+VALIDA;49;1275000,34;20835,83;62,00
+VALIDA;50;2216760,00;13334,93;1426000,00
+VALIDA;51;710325,00;36693,07;1120000,00
+RELATORIO;4226144,34;4443,26;2546549,51;16;32
