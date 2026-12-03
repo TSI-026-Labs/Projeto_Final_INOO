@@ -52,7 +52,7 @@ Araraquara<br>
 > | 7.9 a 7.12 Cenários de evolução 9 a 12 | T17 | Murilo | #69 |
 > | 7.13 Conferência dos 5 minutos | T18 | Liliane | #73 |
 > | 8. Plano de testes | T19 | Murilo | #20 |
-> | 9. Do projeto ao código (Etapa 2) | T43 | Alexandre | este PR |
+> | 9. Do projeto ao código (Etapa 2) | T43 | Alexandre | #169 |
 >
 > Várias seções receberam ajustes em PRs posteriores (por exemplo, #58 e #69); o histórico completo está no
 > GitHub.
