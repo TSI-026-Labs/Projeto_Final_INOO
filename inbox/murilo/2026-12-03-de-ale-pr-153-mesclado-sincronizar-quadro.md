@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -34,3 +34,8 @@ O PR #153 (BOM) foi mesclado na `dev` sem a sua revisão. Peço duas coisas:
 
 ## Resposta
 
+**Murilo, 2026-12-03:**
+
+1. Quadro sincronizado: a rotina das 09:00 registrou o PR #153 como mergeado (`s-202612031213`), e a conferência manual
+   das 10:04 não achou diferença (`s-202612031304`).
+2. Concordo com o `startsWith` e o `substring` na `Main.lerLinhas`. Não precisa trocar.

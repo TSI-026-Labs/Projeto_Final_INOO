@@ -3,7 +3,7 @@ para: murilo
 de: liliane
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -23,3 +23,7 @@ cartão T28.
   fechar o recado.
 
 ## Resposta
+
+**Murilo, 2026-12-03:** Quadro sincronizado: a rotina das 09:00 registrou o PR #148 como mergeado
+(`s-202612031213`), e a conferência manual das 10:04 não achou diferença (`s-202612031304`). O T28 já estava em
+Concluído e continua ligado ao #133.
