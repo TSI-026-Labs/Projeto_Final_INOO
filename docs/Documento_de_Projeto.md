@@ -30,7 +30,7 @@ Araraquara<br>
 **Etapa 2** (entrega em 04/12, seção 9)
 **Grupo:** Liliane, Murilo e Alexandre
 
-> **Documento oficial do grupo (desde 2026-11-10), versão de entrega da Etapa 1.** Este arquivo é a versão oficial do
+> **Documento oficial do grupo (desde 2026-11-10), versão de entrega da Etapa 2.** Este arquivo é a versão oficial do
 > Documento de Projeto. **Não pode ser apagado nem substituído por outro arquivo, apenas editado**, por PR. As
 > mudanças de rumo da Etapa 2 estão na seção 9, "Do projeto ao código". As seções 1 a 8 ficam com o texto da Etapa 1,
 > e onde elas discordam do código vale a seção 9.
@@ -2875,6 +2875,7 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 | 9.3.10 | Frete `Infinity` impresso como está | 6.1 (caso não previsto) | #114, #140 |
 | 9.3.11 | `simular(null)` sem `Objects.requireNonNull` | 7.5, decisão 2 | #133 |
 | 9.3.12 | Pasta `LogiTech/lote/` com a base de exemplo e a saída esperada | não prevista | #145 |
+| 9.3.13 | Constantes públicas dos limites em `Posicao` | 2.2.2 e 3.3 (só latitude e longitude) | #125 |
 
 ### 9.3 Divergências que ficaram no código
 
@@ -2905,7 +2906,10 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
   segundo ambiente, com o `LogiTech/executar.cmd` para compilar e rodar a `Main`.
 - **Por quê:** os testes seguem o mesmo pacote base do código. A pasta continua separada do `src`, como a 8.1 decidiu,
   e os testes continuam usando só o que é `public`.
-- **Alternativa descartada:** o pacote `testes` solto, fora do pacote base.
+- **Alternativas descartadas:**
+  - o pacote `testes` solto, fora do pacote base;
+  - o JUnit como biblioteca Maven do IntelliJ, que não roda pelo terminal nem no VS Code (PR #90). O JAR em `lib`
+    funciona sem internet e serve aos dois ambientes e ao terminal.
 
 #### 9.3.3 A leitura da entrada fica em `Main.lerLinhas(Scanner)`
 
@@ -2972,6 +2976,9 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
   - `FabricaDeCodigos`: a constante `NAO_ENCONTRADO` (`-1`), e o `existe*` compara `!= NAO_ENCONTRADO`.
 - **Por quê:** nenhum número mágico, e cada motivo da RN 6 escrito uma vez só. Os privados quebram o `interpretar` em
   partes que se explicam na defesa. O separador `;` continua sem constante, num único `split`, como decidido na 4.2.
+- **Alternativa descartada:** os índices dos campos e os textos dos motivos escritos direto no `interpretar`
+  (`campos[0]`, `"formato invalido"`), como o catálogo deixava. Seriam números e textos mágicos (aula 6), espalhados
+  por um método longo.
 
 #### 9.3.8 ID com zeros à esquerda ou sinal
 
@@ -2981,6 +2988,8 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
   linha `VALIDA` quanto na `REJEITADA`. O teste `idComZerosOuSinalSaiComoInteiro` fixa o comportamento.
 - **Por quê:** a `Encomenda` guarda o ID como `int`, e a rejeição usa o mesmo valor convertido. Assim uma linha mostra
   o mesmo identificador se for válida ou rejeitada.
+- **Alternativa descartada:** escrever o ID como veio no texto (`007`). A `Encomenda` teria de guardar também o texto
+  original, além do `int id` do diagrama 3.3, só para a saída.
 
 #### 9.3.9 Arredondamento com `BigDecimal` e `HALF_UP`
 
@@ -3016,6 +3025,8 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
   chamada ao perfil (`perfil.aplicarFrete`). O resultado é o mesmo: `NullPointerException`, sem mudar o perfil vigente
   nem avisar ninguém, como fixa o teste `simularComNullLancaNullPointerExceptionSemTrocarOVigente`.
 - **Por quê:** o `Objects` não aparece nos slides, e a consulta ao professor sobre ele continua em aberto (9.5).
+- **Alternativa descartada:** usar o `Objects.requireNonNull` já, espalhando um recurso que o professor ainda não
+  aprovou (PR #133). Foi a mesma decisão do construtor do `Transporte` (PR #125).
 - **Situação:** se o professor aprovar, entra uma linha `Objects.requireNonNull(perfil)` no começo do `simular`.
 
 #### 9.3.12 Pasta `LogiTech/lote/`
@@ -3024,6 +3035,18 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 - **Código:** `LogiTech/lote/entrada.txt` e `LogiTech/lote/saida_esperada.txt` (T41). O `COMO_EXECUTAR.md` roda o lote
   a partir dela e compara a saída obtida com a esperada.
 - **Por quê:** a banca tem uma base pronta para o stress test, e a comparação mostra que o gabarito sai igual.
+- **Alternativa descartada:** um teste JUnit que lê os dois arquivos (PR #145). Ele não passaria pela `Main` nem pelo
+  `<`, que é o caminho que a banca usa.
+
+#### 9.3.13 Constantes públicas dos limites em `Posicao`
+
+- **Etapa 1 (2.2.2 e diagrama 3.3):** a `Posicao` tem só os atributos `latitude` e `longitude`, e o `posicaoValida`
+  "confere os intervalos da RN 7".
+- **Código:** quatro constantes `public static final double`: `LATITUDE_MINIMA` (−90), `LATITUDE_MAXIMA` (90),
+  `LONGITUDE_MINIMA` (−180) e `LONGITUDE_MAXIMA` (180). O `posicaoValida` compara com elas, com os limites inclusivos.
+  Por serem `public`, entram no contrato da classe, e por isso aparecem aqui (9.1).
+- **Por quê:** os limites da RN 7 ficam com nome, sem número mágico (aula 6). Hoje só a própria `Posicao` as usa.
+- **Alternativa descartada:** os números `-90`, `90`, `-180` e `180` direto no `posicaoValida`.
 
 ### 9.4 Mudanças só na ordem da implementação
 
@@ -3034,7 +3057,6 @@ Estes pontos se afastaram do plano durante a Etapa 2, mas o código final segue 
 | A `Encomenda` entrou sem o `calcular(perfil)` (PR #96), porque o `ResultadoCalculo` era de outro cartão (T29) | O `calcular` entrou com o T29 (PR #114), como na 2.1.3 |
 | O `ProcessadorDeLote` nasceu na T22 como esqueleto que devolvia as linhas (PR #93), para a `Main` já ficar na forma final | O `processar` completo entrou com o T33 a T35 (PR #140) |
 | As listas de interessados do `Transporte` e o envio do `Aviso` passaram do T31 para o T32, porque dependiam das interfaces do T32 | Entraram com o T32 (PR #151), como na 6.3 |
-| Os perfis e os modais devolviam números soltos | Constantes nos perfis (PR #148) e nos modais (PR #167, 9.3.5) |
 
 ### 9.5 Ainda em aberto com o professor
 
@@ -3043,6 +3065,8 @@ Em 03/12, estas consultas continuam sem resposta. O código segue o que o grupo 
 | Recurso | Onde | Situação no código |
 |---|---|---|
 | `final` em método | 2.1.1 | Não usado. A fórmula de `Modal` fica protegida pela combinação descrita na 2.1.1 |
-| `BigDecimal` e `RoundingMode` | 2.1.2 | Usados, por decisão do grupo (9.3.9) |
+| `BigDecimal` e `RoundingMode` | 2.1.2 | Usados, por decisão do grupo (9.3.9). A RN 5 já diz que `double` e `BigDecimal` são igualmente aceitos |
 | `Objects.requireNonNull` | 3.7, decisão 5, e 7.5 | Usado nos construtores `(Encomenda)` e `(Rejeicao)` da `LinhaInterpretada`. Se o professor recusar, sai junto com os testes `encomendaNulaLancaExcecao` e `rejeicaoNulaLancaExcecao`. Não usado no `simular` (9.3.11) |
-| JUnit 5 | 8.1 | Usado. O professor foi avisado no T21 |
+| `File` e `FileNotFoundException` | 7.6 | Não usados: o cenário 6 não foi implementado. Entram só se ele cair na defesa |
+
+O JUnit 5 (8.1) saiu desta lista no T21 (PR #90): o professor foi avisado, e o grupo seguiu sem esperar resposta.
