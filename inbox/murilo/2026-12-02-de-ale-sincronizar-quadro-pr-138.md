@@ -9,7 +9,7 @@ prioridade: normal
 
 ## O que é
 
-Rode o `/sincronizar-quadro`: abri o PR #138 (T38) para a `dev`.
+Rode o `/sincronizar-quadro`: o PR #138 (T38) foi aprovado por você e mesclado na `dev`.
 
 ## Contexto
 
@@ -18,6 +18,7 @@ Rode o `/sincronizar-quadro`: abri o PR #138 (T38) para a `dev`.
 - Só o `InterpretadorDeLinhaTest` mudou: um caso novo (`x;RODOVIARIO;10;10;A;B;ECONOMICO` → `LINHA<n>`), mais valores
   da `Encomenda` conferidos e a `confereRejeicao` com o número físico. O `FabricaDeCodigosTest` já cobria a 8.3.
 - As linhas completas de saída (inclusive o `-0.0` que deve sair `0,00`) continuam no T34 e no T41.
+- **Merge:** `cfdca89` em 2026-12-02, com merge commit e sem apagar a branch. A Liliane ainda não tinha revisado.
 
 ## Resposta
 
