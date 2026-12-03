@@ -34,3 +34,10 @@ um responde na seção "Resposta", antes do PR da `dev` para a `main`.
 
 ## Resposta
 
+**Murilo, 2026-12-03:** voto na **B**, ignorar o BOM.
+
+- **Lugar sugerido:** `Main.lerLinhas` (sugestão do Claude, a combinar). O BOM é um detalhe da leitura do arquivo, e o
+  `InterpretadorDeLinha` não precisa conhecê-lo.
+- **Por quê:** a banca pode não reparar no aviso do `COMO_EXECUTAR.md`, e a mudança não altera nada numa base sem BOM.
+- **Se for aprovada:** teste novo, ajuste dos trechos do `COMO_EXECUTAR.md` sobre o BOM e registro em "Do projeto ao
+  código" (T43). O código só muda depois dos três votos.
