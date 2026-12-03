@@ -41,8 +41,10 @@ O PowerShell não aceita o `<`. Compile com o mesmo `javac` acima e execute pelo
 cmd /c "java -cp out br.edu.ifsp.logitech.Main < lote\entrada.txt"
 ```
 
-**Não use `Get-Content entrada.txt | java ...`.** No Windows PowerShell 5.1, ele põe um caractere invisível (BOM) no
-começo da entrada, e a primeira linha sai rejeitada por `formato invalido`.
+**Prefira o `cmd /c` ao `Get-Content entrada.txt | java ...`.** No Windows PowerShell 5.1, o `Get-Content` troca os
+acentos e, conforme a configuração, põe um caractere invisível (BOM) no começo da entrada. O programa ignora esse BOM
+e os resultados saem certos, mas o `>` do PowerShell 5.1 grava a saída em UTF-16, e aí o `fc` da seção 4 acusa
+diferença em todas as linhas.
 
 ## 2. Compilar e executar no Linux ou no macOS
 
@@ -111,8 +113,8 @@ O resumo no fim deve mostrar `0 tests failed`. No IntelliJ, clique com o botão 
 
 ## 6. Cuidados com os arquivos
 
-- **Arquivo de entrada:** salve em **UTF-8 sem BOM**. Com BOM, a primeira linha é rejeitada por `formato invalido`, mesmo
-  pelo `cmd`.
+- **Arquivo de entrada:** salve em **UTF-8**, com ou sem BOM. O BOM é o caractere invisível que alguns editores do
+  Windows gravam no começo do arquivo, e o programa o ignora.
 - **Pasta de trabalho:** os caminhos relativos partem da pasta em que o comando é digitado ou, no IntelliJ, do campo
   **Working directory**. Nos dois casos, use `LogiTech/`.
 - **`modais.txt`:** a versão atual não lê esse arquivo. Ele só existe se o cenário de evolução 7.6 do Documento de

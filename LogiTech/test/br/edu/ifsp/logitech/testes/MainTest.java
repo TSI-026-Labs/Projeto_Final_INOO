@@ -1,6 +1,7 @@
 package br.edu.ifsp.logitech.testes;
 
 import br.edu.ifsp.logitech.Main;
+import br.edu.ifsp.logitech.controller.ProcessadorDeLote;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -95,5 +96,49 @@ public class MainTest {
         List<String> linhas = Main.lerLinhas(entrada);
 
         assertEquals("1;RODOVIARIO;500;1000;São Paulo;Maceió;ECONOMICO", linhas.get(0));
+    }
+
+    @Test
+    public void tiraBomDaPrimeiraLinha() {
+        Scanner entrada = new Scanner("\uFEFF1;RODOVIARIO;500;1000;A;B;ECONOMICO\n"
+                + "2;AEREO;10;800;C;D;RAPIDO\n");
+
+        List<String> linhas = Main.lerLinhas(entrada);
+
+        assertEquals(2, linhas.size());
+        assertEquals("1;RODOVIARIO;500;1000;A;B;ECONOMICO", linhas.get(0));
+        assertEquals("2;AEREO;10;800;C;D;RAPIDO", linhas.get(1));
+    }
+
+    @Test
+    public void primeiraLinhaSoComBomViraLinhaEmBranco() {
+        Scanner entrada = new Scanner("\uFEFF\n1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
+
+        List<String> linhas = Main.lerLinhas(entrada);
+
+        assertEquals(2, linhas.size());
+        assertEquals("", linhas.get(0));
+        assertEquals("1;RODOVIARIO;500;1000;A;B;ECONOMICO", linhas.get(1));
+    }
+
+    @Test
+    public void naoMexeEmBomForaDaPrimeiraLinha() {
+        Scanner entrada = new Scanner("1;RODOVIARIO;500;1000;A;B;ECONOMICO\n"
+                + "\uFEFF2;AEREO;10;800;C;D;RAPIDO\n");
+
+        List<String> linhas = Main.lerLinhas(entrada);
+
+        assertEquals("1;RODOVIARIO;500;1000;A;B;ECONOMICO", linhas.get(0));
+        assertEquals("\uFEFF2;AEREO;10;800;C;D;RAPIDO", linhas.get(1));
+    }
+
+    @Test
+    public void baseComBomTemPrimeiraEncomendaValida() {
+        Scanner entrada = new Scanner("\uFEFF1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
+
+        List<String> saida = new ProcessadorDeLote().processar(Main.lerLinhas(entrada));
+
+        assertEquals("VALIDA;1;1445,00;23,33;31,00", saida.get(0));
+        assertEquals("RELATORIO;1445,00;23,33;31,00;1;0", saida.get(1));
     }
 }
