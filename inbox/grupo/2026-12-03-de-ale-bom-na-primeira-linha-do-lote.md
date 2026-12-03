@@ -15,7 +15,7 @@ um responde na seção "Resposta", antes do PR da `dev` para a `main`.
 
 ## Contexto
 
-- **Caso:** um arquivo com BOM começa com o caractere invisível `﻿`. Na primeira linha, o ID vira `﻿1`. O
+- **Caso:** um arquivo com BOM começa com o caractere invisível `\uFEFF`. Na primeira linha, o ID vira `\uFEFF1`. O
   `trim` não remove esse caractere, então o `Integer.parseInt` falha. Testei na revisão do
   [PR #146](https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/146):
   `<BOM>1;RODOVIARIO;500;1000;A;B;ECONOMICO` dá `REJEITADA;LINHA1;formato invalido` e
@@ -27,7 +27,7 @@ um responde na seção "Resposta", antes do PR da `dev` para a `main`.
   stress test, mesmo com o cálculo certo. Alguns editores do Windows salvam com BOM.
 - **Opção A, deixar como está:** nada muda no código. Segue a RN 10 ao pé da letra (`trim` e `parseInt`), e o
   documento avisa a banca.
-- **Opção B, ignorar o BOM:** na camada de entrada, tirar o `﻿` do começo da primeira linha antes de interpretar.
+- **Opção B, ignorar o BOM:** na camada de entrada, tirar o `\uFEFF` do começo da primeira linha antes de interpretar.
   O lugar seria a `Main.lerLinhas` ou o `InterpretadorDeLinha`, a combinar. É uma mudança pequena, com um teste novo.
   Mas cria uma regra que o enunciado não tem, e por isso entra em "Do projeto ao código" (regra 5 do `CLAUDE.md`). Se
   for aprovada, o aviso da seção 6 do `COMO_EXECUTAR.md` precisa mudar.
