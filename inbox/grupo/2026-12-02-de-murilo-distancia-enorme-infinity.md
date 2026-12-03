@@ -3,7 +3,7 @@ para: grupo
 de: murilo
 data: 2026-12-02
 tipo: decisao
-status: pendente
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -31,3 +31,5 @@ rejeitar a linha. Meu voto é **imprimir como está**. Alexandre e Liliane, conf
 **Alexandre, 2026-12-02:** concordo com o voto do Murilo: imprimir como está.
 
 **Liliane, 2026-12-03:** concordo com o Murilo e o Alexandre: imprimir como está.
+
+**Murilo, 2026-12-03:** decisão fechada, com os três votos iguais: **imprimir como está**. O código não muda.
