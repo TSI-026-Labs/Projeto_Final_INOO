@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-02
 tipo: aviso
-status: pendente
+status: concluido
 ---
 
 ## O que é
@@ -23,3 +23,5 @@ a minha aprovação.
 - **Se você achar algo:** escreva na Resposta ou no próprio PR. Como ele já foi mesclado, o ajuste entra num PR novo.
 
 ## Resposta
+
+**2026-12-02, Alexandre:** ciente. O PR #133 já está mesclado na `dev` (`3fdeec3`) e não ficou PR aberto para revisar. Fecho o aviso sem ajustes; se aparecer algo, entra num PR novo.
