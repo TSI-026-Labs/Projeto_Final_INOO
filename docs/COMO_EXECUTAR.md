@@ -42,9 +42,9 @@ cmd /c "java -cp out br.edu.ifsp.logitech.Main < lote\entrada.txt"
 ```
 
 **Prefira o `cmd /c` ao `Get-Content entrada.txt | java ...`.** No Windows PowerShell 5.1, o `Get-Content` troca os
-acentos e põe um caractere invisível (BOM) no começo da entrada. O programa ignora esse BOM e os resultados saem
-certos, mas o `>` do PowerShell também grava a saída com BOM, e aí o `fc` da seção 4 acusa diferença na primeira
-linha.
+acentos e, conforme a configuração, põe um caractere invisível (BOM) no começo da entrada. O programa ignora esse BOM
+e os resultados saem certos, mas o `>` do PowerShell 5.1 grava a saída em UTF-16, e aí o `fc` da seção 4 acusa
+diferença em todas as linhas.
 
 ## 2. Compilar e executar no Linux ou no macOS
 

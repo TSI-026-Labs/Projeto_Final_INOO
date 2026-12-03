@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class Main {
     // Caractere invisível (U+FEFF) que alguns editores gravam no início de um arquivo UTF-8.
-    private static final String BOM = "﻿";
+    private static final String BOM = "\uFEFF";
 
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);

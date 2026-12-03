@@ -100,7 +100,7 @@ public class MainTest {
 
     @Test
     public void tiraBomDaPrimeiraLinha() {
-        Scanner entrada = new Scanner("﻿1;RODOVIARIO;500;1000;A;B;ECONOMICO\n"
+        Scanner entrada = new Scanner("\uFEFF1;RODOVIARIO;500;1000;A;B;ECONOMICO\n"
                 + "2;AEREO;10;800;C;D;RAPIDO\n");
 
         List<String> linhas = Main.lerLinhas(entrada);
@@ -112,7 +112,7 @@ public class MainTest {
 
     @Test
     public void primeiraLinhaSoComBomViraLinhaEmBranco() {
-        Scanner entrada = new Scanner("﻿\n1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
+        Scanner entrada = new Scanner("\uFEFF\n1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
 
         List<String> linhas = Main.lerLinhas(entrada);
 
@@ -124,17 +124,17 @@ public class MainTest {
     @Test
     public void naoMexeEmBomForaDaPrimeiraLinha() {
         Scanner entrada = new Scanner("1;RODOVIARIO;500;1000;A;B;ECONOMICO\n"
-                + "﻿2;AEREO;10;800;C;D;RAPIDO\n");
+                + "\uFEFF2;AEREO;10;800;C;D;RAPIDO\n");
 
         List<String> linhas = Main.lerLinhas(entrada);
 
         assertEquals("1;RODOVIARIO;500;1000;A;B;ECONOMICO", linhas.get(0));
-        assertEquals("﻿2;AEREO;10;800;C;D;RAPIDO", linhas.get(1));
+        assertEquals("\uFEFF2;AEREO;10;800;C;D;RAPIDO", linhas.get(1));
     }
 
     @Test
     public void baseComBomTemPrimeiraEncomendaValida() {
-        Scanner entrada = new Scanner("﻿1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
+        Scanner entrada = new Scanner("\uFEFF1;RODOVIARIO;500;1000;A;B;ECONOMICO\n");
 
         List<String> saida = new ProcessadorDeLote().processar(Main.lerLinhas(entrada));
 
