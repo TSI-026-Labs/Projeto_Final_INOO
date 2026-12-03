@@ -2867,7 +2867,7 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 | 9.3.2 | Testes em `br.edu.ifsp.logitech.testes`, JUnit em `LogiTech/lib` | 8.1 (pacote e pasta `testes`) | #79, #90 |
 | 9.3.3 | `Main.lerLinhas(Scanner)` público | 2.2.6 (a `Main` só tem o `main`) | #93 |
 | 9.3.4 | O BOM do início da base é ignorado | 7.13 (a primeira linha sairia rejeitada) | #153 |
-| 9.3.5 | Constantes com nome nos três modais | 2.2.1 ("nenhum próprio", "devolvendo um número") | #167 |
+| 9.3.5 | Constantes com nome nos modais e nos perfis | 2.2.1 ("nenhum próprio", "devolvendo um número") | #148, #167 |
 | 9.3.6 | Constante `KG_POR_TONELADA` em `Modal` | 2.2.1 e 3.2 (só as duas constantes da sobretaxa) | #96 |
 | 9.3.7 | Privados e constantes do `InterpretadorDeLinha` e da `FabricaDeCodigos` | 2.2.6 e 3.6 | #102 |
 | 9.3.8 | ID `007` ou `+7` sai como `7` | 6.1, passo 4 (não diz como o ID é escrito) | #102 |
@@ -2885,7 +2885,7 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 - **Código:** pacote base `br.edu.ifsp.logitech` (domínio `ifsp.edu.br` invertido, aula 6), dividido em MVC:
   - `model.calculo`, `model.transporte`, `model.status`, `model.aviso` e `model.lote`, um por grupo de 2.2.1 a 2.2.5;
   - `view`, com o `FormatadorDeSaida`;
-  - `controller`, com a camada de entrada (2.2.6, menos a `Main`);
+  - `controller`, com a camada de entrada (2.2.6, menos a `Main` e o `FormatadorDeSaida`);
   - a `Main` no pacote base.
 
   As interfaces ficam no subpacote `interfaces` do seu assunto (`model.calculo.interfaces.Perfil` e
@@ -2935,8 +2935,9 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 - **Alternativa descartada:** a opção A, deixar o código como estava e só avisar a banca no `COMO_EXECUTAR.md`.
 - **Correção da tabela da 7.13:** a linha do `Get-Content -Encoding UTF8` diz que "o BOM aparece sempre". Um teste
   posterior no PowerShell 5.1 sem perfil (`powershell.exe -NoProfile`, revisão do PR #153) mostrou que não: com o
-  `$OutputEncoding` padrão (US-ASCII), o `Get-Content | java` não põe BOM. Ele aparecia no teste de 27/11 porque a
-  máquina da Liliane tem um perfil do PowerShell que configura UTF-8. O `Get-Content` continua desaconselhado, por
+  `$OutputEncoding` padrão (US-ASCII), o `Get-Content | java` não põe BOM. Ele aparecia no teste de 27/11 porque o
+  teste rodou no PowerShell aberto pelo Claude Code, que liga o UTF-8 sozinho. Um PowerShell aberto pela pessoa, com
+  ou sem perfil, fica em US-ASCII. O `Get-Content` continua desaconselhado, por
   outro motivo: o `>` do PowerShell 5.1 grava a saída em UTF-16, e a comparação com a saída esperada acusa diferença
   em todas as linhas (`COMO_EXECUTAR.md`, seção 1).
 
@@ -3000,7 +3001,8 @@ comparação ficar visível: onde elas e o código discordam, vale o que está a
 - **Código:** `BigDecimal.valueOf(valor).setScale(2, RoundingMode.HALF_UP)`, no único ponto da 2.1.2
   (`ResultadoCalculo.arredondar`). O 79,865 sai 79,87, e o 1,005 sai 1,01. As casas decimais ficam na constante
   pública `CASAS_DECIMAIS`.
-- **Por quê:** o `BigDecimal.valueOf` parte do valor decimal que o `double` representa, então o HALF_UP é exato. O
+- **Por quê:** o `BigDecimal.valueOf` parte do texto do `Double.toString` (79.865), e não do binário guardado
+  (79,86499…), que é o que o `new BigDecimal(double)` usa. Assim o HALF_UP vale para o número como foi escrito. O
   grupo decidiu no PR #114 (T29), com o "de acordo" do Alexandre na aprovação. O `RoundingMode` é um `enum` da
   biblioteca: o projeto só proíbe **declarar** `enum`.
 - **Alternativa descartada:** `Math.round(valor * 100) / 100.0`, que dá 1,0 para 1,005 e 79,86 para 79,865.
@@ -3055,7 +3057,7 @@ Estes pontos se afastaram do plano durante a Etapa 2, mas o código final segue 
 | O que aconteceu | Como terminou |
 |---|---|
 | A `Encomenda` entrou sem o `calcular(perfil)` (PR #96), porque o `ResultadoCalculo` era de outro cartão (T29) | O `calcular` entrou com o T29 (PR #114), como na 2.1.3 |
-| O `ProcessadorDeLote` nasceu na T22 como esqueleto que devolvia as linhas (PR #93), para a `Main` já ficar na forma final | O `processar` completo entrou com o T33 a T35 (PR #140) |
+| O `ProcessadorDeLote` nasceu no T22 como esqueleto que devolvia as linhas (PR #93), para a `Main` já ficar na forma final | O `processar` completo entrou com o T33 a T35 (PR #140) |
 | As listas de interessados do `Transporte` e o envio do `Aviso` passaram do T31 para o T32, porque dependiam das interfaces do T32 | Entraram com o T32 (PR #151), como na 6.3 |
 
 ### 9.5 Ainda em aberto com o professor
