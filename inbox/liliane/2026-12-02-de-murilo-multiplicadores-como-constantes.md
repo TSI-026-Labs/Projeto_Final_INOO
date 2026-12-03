@@ -3,7 +3,7 @@ para: liliane
 de: murilo
 data: 2026-12-02
 tipo: tarefa
-status: aceito
+status: concluido
 prazo: 2026-12-03
 ---
 
@@ -32,3 +32,5 @@ constantes `private static final` `MULTIPLICADOR_FRETE`, `MULTIPLICADOR_TEMPO` e
 valores. Os 162 testes passam e o stress test (`lote/entrada.txt`) bate com a `saida_esperada.txt`. Vai num PR pequeno
 à parte; fecho este recado quando ele for mesclado. Os modais (`Rodoviario`, `Aereo`, `Aquaviario`) também devolvem
 literais nas etapas: fica para o grupo decidir se entram no mesmo ajuste.
+
+**Liliane, 2026-12-03:** concluído. O PR #148 foi aprovado pelo Alexandre e mesclado na `dev` (`4c51878`).
