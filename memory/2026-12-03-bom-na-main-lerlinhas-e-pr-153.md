@@ -16,7 +16,7 @@ Ele votou na **B** (ignorar o BOM), e o voto foi direto para a `dev` (commit `c2
 votos na B, o código foi alterado:
 
 - **`Main.lerLinhas`:** tira o BOM (U+FEFF) do começo da primeira linha. Usa a constante
-  `private static final String BOM = "﻿"`, com `startsWith` e `substring`. As outras linhas continuam guardadas
+  `private static final String BOM = "\uFEFF"`, com `startsWith` e `substring`. As outras linhas continuam guardadas
   como vieram.
 - **`MainTest`:** 4 testes novos.
   - `tiraBomDaPrimeiraLinha`
@@ -52,7 +52,7 @@ da base", `logitech/alexsant22` → `dev`), com reviewers `lilianeperim-ifsp` e 
 - **Só a primeira linha.** Um U+FEFF no meio do arquivo não é BOM e fica como veio (teste
   `naoMexeEmBomForaDaPrimeiraLinha`). Alternativa descartada: tirar o U+FEFF de todas as linhas, o que criaria uma regra
   maior que o caso decidido.
-- **Constante `private`.** Os testes usam o literal `"﻿"`, para conferir o comportamento sem depender da
+- **Constante `private`.** Os testes usam o literal `"\uFEFF"`, para conferir o comportamento sem depender da
   constante. Alternativa descartada: `public static final`, que exporia na `Main` um detalhe que ninguém mais usa.
 - **Recado do BOM fechado no próprio PR (opção B do Alexandre),** e não direto na `dev`. Assim ele só fecha quando o
   código entra.

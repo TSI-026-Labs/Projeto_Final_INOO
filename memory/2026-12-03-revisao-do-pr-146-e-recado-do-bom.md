@@ -26,7 +26,7 @@ espaço no nome:
 O documento atende ao item 1 das especificações técnicas (versão do JDK, classe principal e comandos exatos), e o
 `modais.txt` na raiz de `LogiTech/` segue o cenário 7.6 do Documento de Projeto.
 
-Na revisão apareceu um risco fora do PR: se a base secreta vier em UTF-8 com BOM, o `﻿` fica no ID da primeira
+Na revisão apareceu um risco fora do PR: se a base secreta vier em UTF-8 com BOM, o `\uFEFF` fica no ID da primeira
 linha, o `trim` não o remove, o `Integer.parseInt` falha e a primeira encomenda é rejeitada. A pedido do Alexandre, foi
 aberto o recado `inbox/grupo/2026-12-03-de-ale-bom-na-primeira-linha-do-lote.md` (commit `d294b55`, direto na `dev`)
 para o grupo decidir.
@@ -38,7 +38,7 @@ para o grupo decidir.
   o grupo decidir o BOM. O documento está certo para o código atual; se a opção B for aprovada, só a seção 6 muda.
 - **Levar o BOM ao grupo em vez de propor código direto.** Por quê: ignorar o BOM cria uma regra que a RN 10 não tem
   e precisa entrar em "Do projeto ao código" (regra 5 do `CLAUDE.md`), então é decisão dos três. O recado traz a
-  opção A (deixar como está, com o aviso do `COMO_EXECUTAR.md`) e a opção B (tirar o `﻿` do começo da primeira
+  opção A (deixar como está, com o aviso do `COMO_EXECUTAR.md`) e a opção B (tirar o `\uFEFF` do começo da primeira
   linha na `Main.lerLinhas` ou no `InterpretadorDeLinha`, com um teste novo). O Alexandre ainda não votou.
 
 ## Erros e rejeições da IA
