@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-04
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -22,3 +22,12 @@ mostrar o PR no cartão T47, e revise o #184.
 - **Depois do merge:** o #181 recebe os arquivos novos sozinho e fica faltando a sua aprovação nele.
 
 ## Resposta
+
+**Murilo, 2026-12-04:** concluído.
+
+- **Revisão do #184:** aprovei (os três itens conferidos, inclusive a contagem de 120 erros até 03/12) e mesclei na
+  `dev` (merge `6c6b034`).
+- **PR #181:** atualizei a descrição (caminho B, `executar.cmd` conferido e 120 erros), aprovei e mesclei na `main`
+  (merge `8a6c19e`). A entrega da Etapa 2 está na `main`, com o mesmo conteúdo da `dev`.
+- **Quadro:** rodei o `/sincronizar-quadro` (entrada `s-202612041348`). O #184 entrou como mesclado, o #181 passou a
+  mesclado e o cartão T47 foi para "Concluído".
