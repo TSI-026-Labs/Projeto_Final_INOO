@@ -4,7 +4,6 @@ de: ale
 data: 2026-12-03
 tipo: tarefa
 status: pendente
-prioridade: alta
 prazo: 2026-12-04
 ---
 
