@@ -103,3 +103,4 @@ getters sem expor estado mutável; relatório em uma passagem O(n).
 
 - **Etapa 1 (27/11):** Documento de Projeto.
 - **Etapa 2 (04/12):** código, testes, documento revisado, relatório de uso de IA, stress test e defesa oral.
+- **Link dos Slides:** https://claude.ai/artifact/TbvXU4zZLKjzmLB4ESfWgU#slide-6adb552d5a03 
