@@ -22,8 +22,9 @@ Documento e a contagem do relatório de IA. Escolhi o **caminho B** para o PDF: 
   `node .claude/skills/documento/gerar_pdf.mjs docs/Documento_de_Projeto.md docs/Documento_de_Projeto.pdf` e confira
   no PDF a capa ("Etapa 2") e a seção 9. Desde 27/11, o `.md` só mudou no PR #169, que eu e a Liliane já revisamos.
 - **2. Relatório de IA (bloqueia o merge):** o `docs/Relatorio_de_Uso_de_IA.md` diz 116 erros, e o
-  `docs/relatorio_ia_notas.md` tem 117 (as 32 rejeições batem). Corrija o `.md`, gere o `.pdf` de novo e confira que
-  continua com 3 páginas.
+  `docs/relatorio_ia_notas.md` agora tem **120** (as 32 rejeições batem). Na revisão eram 117; a minha memória da
+  sessão (`558ac19`, direto na `dev`) acrescentou 3 erros do Claude. Corrija o `.md`, gere o `.pdf` de novo e confira
+  que continua com 3 páginas. Reconte as notas na hora de corrigir, caso alguém registre mais algum erro antes.
 - **3. Skill `/padrao-codigo` (não bloqueia):** a linha 240 ainda diz que o `BigDecimal` com `HALF_UP` está "em aberto,
   não usar". Trocar por "usado por decisão do grupo (Documento 9.3.9)". Pode ir no mesmo PR ou depois da entrega.
 - **Já conferido:** 208 testes passando, o gabarito do enunciado, o lote igual à `saida_esperada.txt` e o
