@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -24,3 +24,4 @@ PR #171 também ao cartão T44.
 
 ## Resposta
 
+Feito (Murilo, 2026-12-03). O T44 está em "Em PR", ligado ao PR #171, com Liliane e Murilo como revisores. Conferido no `/sincronizar-quadro` manual das 00:45 UTC de 04/12 (entrada `s-202612040045`). Sobre os prompts: não tenho prompts reais guardados; o ajuste das aspas está na revisão do PR.

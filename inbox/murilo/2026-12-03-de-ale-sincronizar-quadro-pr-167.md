@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -22,3 +22,4 @@ Abri o PR #167 para a `dev`. Rode o `/sincronizar-quadro` para o quadro mostrar 
 
 ## Resposta
 
+Feito (Murilo, 2026-12-03). O `/sincronizar-quadro` das 14:14 UTC de 03/12 registrou o PR #167 mergeado e moveu o T36 de "Em PR" para "Concluído" (entrada `s-202612031414` do quadro).
