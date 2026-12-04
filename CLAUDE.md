@@ -13,6 +13,7 @@ Trabalho final da disciplina Introdução à Orientação a Objetos (IFSP), feit
 | `contexto/padroes-projeto/` | Notas sobre os 11 padrões do enunciado (um `.md` por padrão; comece pelo `README.md`). Consultar **somente** ao codificar ou quando alguém perguntar sobre um padrão |
 | `contexto/pdfs/` | Originais em PDF (enunciado e slides). Em caso de divergência, o enunciado vale mais |
 | `memory/` | Histórico das sessões e decisões do grupo (ver "Memória do projeto") |
+| `docs/Documento_de_Projeto.md` | **Antes de qualquer código Java** (regra 8): catálogo, diagramas, fluxos, cenários e plano de testes. Ler só as seções da classe ou do fluxo em questão |
 | `docs/` | Documento de Projeto, `relatorio_ia_notas.md` e `COMO_EXECUTAR.md` (a criar) |
 
 As aulas 7, 8 e 9 **não foram fornecidas**.
@@ -35,6 +36,17 @@ As aulas 7, 8 e 9 **não foram fornecidas**.
    (`.claude/skills/padrao-codigo/`) e seguir o que ela diz, sem esperar o usuário pedir. Ela reúne o estilo dos
    slides do professor e o checklist do `contexto/projeto-exemplo.md`, e termina com uma conferência que deve ser
    feita antes de entregar o código.
+8. **Documento de Projeto antes do código.** O `docs/Documento_de_Projeto.md` está pronto (Etapa 1 entregue) e é a
+   especificação do código. Antes de escrever, alterar ou revisar **qualquer** código Java (produção ou testes,
+   inclusive correções pequenas e cenários de evolução), ler as seções da classe ou do fluxo em questão, sem esperar o
+   usuário pedir. O arquivo é grande: buscar pelo nome da classe e ler só o necessário.
+   - **2.1** decisões (sobretaxa, arredondamento, encomenda e transporte, aviso); **2.2** catálogo (atributos, métodos e
+     colaboradores de cada classe); **3** diagramas; **4 e 5** pontos de variação e padrões; **6** fluxos passo a
+     passo; **7** cenários de evolução (o caso da defesa ao vivo); **8** plano de testes e valores esperados.
+   - O código segue o documento: nomes de classes, atributos, métodos, pacotes, retornos e decisões.
+   - Se o código precisar divergir, parar, explicar ao usuário e anotar a mudança para "Do projeto ao código"
+     (regra 5). Não alterar o documento para acompanhar o código sem combinar com o grupo.
+   - Na revisão de um PR, conferir o código contra essas mesmas seções.
 
 ## Restrições técnicas obrigatórias (resumo; detalhes em `contexto/especificacoes-tecnicas.md`)
 
@@ -141,7 +153,7 @@ resposta continuam no arquivo do recado.
 
 ## Estrutura do repositório
 
-- `LogiTech/` — projeto IntelliJ (JDK 26), código em `LogiTech/src/br/edu/ifsp/logitech/` (MVC) e testes em `LogiTech/test`. `Main.java` ainda é o template do IntelliJ.
+- `LogiTech/` — projeto Java (JDK 26) configurado no IntelliJ (`LogiTech.iml`) e no VS Code (`.vscode/settings.json` na raiz). Código em `LogiTech/src/br/edu/ifsp/logitech/` (MVC, `Main` clássica no pacote base; pastas ainda sem classe guardadas por `.gitkeep`), testes em `LogiTech/test/br/edu/ifsp/logitech/testes/` e JUnit 5 em `LogiTech/lib/` (`junit-platform-console-standalone`, ligado só aos testes no IntelliJ). `LogiTech/executar.cmd` compila e roda a `Main` com pacote (aceita um arquivo de entrada); o botão "Run Code" (Code Runner) do VS Code chama esse script. Configurado no T21.
 - `contexto/` — regras em `.md`, `projeto-exemplo.md` (Livraria das aulas 10–12), `pdfs/` (originais) e `slides/` (um `.md` por aula); somente leitura, salvo correção
 - `memory/` — memória compartilhada das sessões
 - `docs/` — Documento de Projeto, notas do relatório de IA, `COMO_EXECUTAR.md`

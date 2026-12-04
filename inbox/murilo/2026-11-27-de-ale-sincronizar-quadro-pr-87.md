@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-11-27
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-11-27
 ---
 
@@ -26,3 +26,7 @@ puder, revise o #87.
 - Depois do merge, a capa aparece sozinha no #82 (`dev` → `main`). Não precisa gerar o PDF de novo.
 
 ## Resposta
+
+**2026-11-28, Murilo:** concluído. A rotina agendada das 00:13 UTC de 28/11 (`s-202611280013`) gravou o #87 no
+quadro, já mergeado. Ele foi mergeado antes da minha revisão. A capa, o logo e o PDF novo chegaram à minha branch no
+`git pull origin dev` de hoje.

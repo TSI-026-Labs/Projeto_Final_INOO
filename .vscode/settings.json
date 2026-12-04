@@ -1,0 +1,14 @@
+{
+    "java.project.sourcePaths": ["LogiTech/src", "LogiTech/test"],
+    "java.project.referencedLibraries": ["LogiTech/lib/**/*.jar"],
+    "java.project.outputPath": "LogiTech/out/vscode",
+    "files.encoding": "utf8",
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "java": "cmd /c \"$workspaceRoot\\LogiTech\\executar.cmd\""
+    },
+    "[java]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    }
+}

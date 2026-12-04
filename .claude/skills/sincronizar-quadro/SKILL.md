@@ -50,7 +50,7 @@ Valores de `coluna`: `fazer`, `andamento`, `pr`, `feito`. Valores de `estado`: `
    - Pessoas, sem diferenciar maiúsculas: `lilianeperim-ifsp` → `Liliane`, `murilolss` → `Murilo`, `alexsant22` → `Alexandre`. Login desconhecido fica como veio.
    - `autor`: pessoa do autor do PR.
    - `revisoresPedidos`: revisores com pedido pendente **mais** quem já enviou uma avaliação, sem repetir e sem incluir o autor do PR. Nomes de times entram pelo `name`.
-   - `aprovadoPor`: revisores cuja **última** avaliação é `APPROVED`.
+   - `aprovadoPor`: revisores cuja **última** avaliação, sem contar as `COMMENTED`, é `APPROVED`. Comentário depois de um Approve não cancela a aprovação (ex.: PR #82); `CHANGES_REQUESTED` ou `DISMISSED` cancela.
    - `branch` = `headRefName`, `base` = `baseRefName`, `mergeadoEm` = `mergedAt` (ou `null`), `sincronizadoEm` = agora (ISO, UTC).
 6. **Gravar os PRs.** Compare com o que já está em `prs`. Grave (`batch`, com `if_version` nos existentes) só os PRs **novos ou diferentes**. Para cada diferença, anote uma linha curta para o histórico, por exemplo:
    - `PR #3 aberto: <título>`

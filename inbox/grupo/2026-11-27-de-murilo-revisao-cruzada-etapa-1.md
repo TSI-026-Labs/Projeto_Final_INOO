@@ -3,7 +3,7 @@ para: grupo
 de: murilo
 data: 2026-11-27
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-11-27
 prioridade: maxima
 ---
@@ -68,3 +68,7 @@ seção.
 **2026-11-27, Murilo:** li tudo e entendo tudo. As correções da revisão cruzada do Alexandre (pontos 1 a 5) e a
 sugestão da coluna "PR" do cabeçalho entraram no PR #77, commit `bd290f8`, junto com o ajuste da tabela da seção 7
 (7.13 como "Escrita (PR #73)", commit `9b62ff0`). Falta a resposta da Liliane.
+
+**2026-12-01, Murilo:** concluído. As correções da revisão cruzada entraram no PR #77, e a Etapa 1 foi para a `main`
+no PR #82, em 27/11. O cartão T20 está em Concluído no quadro. A Liliane não registrou resposta aqui, mas o recado
+fica fechado porque a entrega já foi feita.
