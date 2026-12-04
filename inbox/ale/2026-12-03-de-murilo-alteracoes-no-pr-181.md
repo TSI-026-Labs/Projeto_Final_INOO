@@ -3,7 +3,7 @@ para: ale
 de: murilo
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 prioridade: maxima
 ---
@@ -33,3 +33,16 @@ Documento e a contagem do relatório de IA. Escolhi o **caminho B** para o PDF: 
   reviewers. Depois do merge, o #181 recebe os arquivos novos e eu aprovo.
 
 ## Resposta
+
+Feito (Alexandre, 2026-12-04). Os três itens estão no PR #184
+(https://github.com/lilianeperim-ifsp/Projeto_Final_INOO/pull/184, `logitech/alexsant22` → `dev`, commit `a215931`),
+com a Liliane e você de reviewers:
+
+1. `docs/Documento_de_Projeto.pdf` gerado de novo pelo caminho B: 56 páginas, capa "Etapa 2 (revisão da Etapa 1)" e
+   seção 9 com a tabela 9.3.1 a 9.3.13.
+2. Notas recontadas na hora: **120 erros e 32 rejeições**, todas até 03/12. O `Relatorio_de_Uso_de_IA.md` passou de 116
+   para 120 e o PDF foi gerado de novo, ainda com 3 páginas.
+3. `/padrao-codigo`: o `BigDecimal` com `HALF_UP` agora é "usado por decisão do grupo (Documento 9.3.9)"; o `final` em
+   método continua em aberto.
+
+Depois do merge do #184, o #181 recebe os arquivos e falta a sua aprovação.
