@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -27,3 +27,4 @@ O PR #169 (T43) foi mesclado na `dev`. Rode o `/sincronizar-quadro` para o quadr
 
 ## Resposta
 
+Feito (Murilo, 2026-12-03). A rotina agendada das 00:13 UTC de 04/12 registrou o PR #169 mergeado (entrada `s-202612040013`), e o T43 está em "Concluído", ligado ao #169. Conferido no `/sincronizar-quadro` manual das 00:45 UTC (entrada `s-202612040045`, sem mudanças).
