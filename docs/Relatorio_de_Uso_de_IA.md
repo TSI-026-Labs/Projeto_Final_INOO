@@ -35,7 +35,7 @@ Com o contexto nos arquivos, os pedidos eram curtos e apontavam o cartão do qua
 |---|---|---|
 | Começar um cartão | "agora vamos fazer a t44" (literal) | Lia o cartão, as memórias e as seções do Documento ligadas a ele |
 | Modelagem (Etapa 1) | Escrever a seção seguindo o método das aulas, o projeto de exemplo e os padrões | Propunha a seção; o integrante aprovava, questionava ou rejeitava |
-| Questionar | "Uma interface não seria melhor?" (sobre o `Perfil`, ver 4.1) | Conferia no material da disciplina e refazia a proposta |
+| Questionar | Perguntar se uma interface não seria melhor para o `Perfil` (ver 4.1) | Conferia no material da disciplina e refazia a proposta |
 | Código (Etapa 2) | Implementar o cartão, com `/padrao-codigo` | Lia o Documento, escrevia código e testes JUnit, compilava e rodava a suíte |
 | Revisão de PR | Revisar o PR de outro integrante | Conferia o código contra o Documento e simulava defeitos para ver se os testes falhavam |
 | Fim de sessão | `/salvar-memoria` | Gravava a sessão e os erros da IA em `memory/` e nas notas deste relatório |

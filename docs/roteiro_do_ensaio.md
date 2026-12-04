@@ -23,12 +23,19 @@ Na defesa, o professor escolhe o cenário, então vale cada um passar também pe
 ## 2. Antes de começar
 
 1. `git switch logitech/<usuario>` e `git pull origin dev`. O projeto precisa compilar e os 208 testes precisam passar.
+   **O `git status` precisa estar limpo:** commite ou guarde com `git stash` o que estiver pendente, porque o passo 5
+   desfaz toda mudança não commitada, e não só a do ensaio.
 2. No IntelliJ, deixe pronta a configuração de Run da `Main` com **Redirect input** (`COMO_EXECUTAR.md`, seção 3).
 3. Crie um arquivo `LogiTech/ensaio.txt` e aponte o Redirect input para ele. As linhas de cada cenário vão nele.
 4. Escolha os números fictícios antes de ligar o cronômetro (7.1 e 7.2).
-5. **O ensaio não é commitado.** No fim, desfaça tudo com **Git > Rollback** no IntelliJ, ou
-   `git checkout -- .` e `git clean -fd` na pasta do projeto. Confira com `git status` que nada sobrou: as classes
-   novas e o `ensaio.txt` são arquivos não rastreados, e o Rollback não apaga arquivo novo.
+5. **O ensaio não é commitado.** No fim, desfaça tudo de um destes jeitos e confira com `git status` que nada sobrou.
+   - **IntelliJ, Git > Rollback:** se ele perguntou "Add file to Git?" e você aceitou, a classe nova está adicionada ao
+     Git. Marque no Rollback a opção de apagar as cópias locais dos arquivos adicionados (*Delete local copies of the
+     added files*). O Rollback não apaga arquivo que o Git não acompanha, como o `ensaio.txt` ou uma classe em que você
+     recusou o "Add file to Git?": apague esses pelo painel Project.
+   - **Terminal, na pasta do projeto:** `git reset`, `git checkout -- .` e `git clean -fd`, nessa ordem. O `git reset`
+     tira do Git o que o IntelliJ adicionou, o `checkout` desfaz as classes alteradas, e o `clean` apaga os arquivos
+     novos. Por isso o `git status` precisa estar limpo antes de começar (item 1).
 
 **Atalhos que entram na conta:**
 - Alt+Enter: "Implement methods" e `import`;
@@ -48,7 +55,7 @@ Na defesa, o professor escolhe o cenário, então vale cada um passar também pe
 | 7.4 SMS por região | 1 classe criada e 1 teste | **~5 min 20 s** | ~6 min | 209 passam |
 | 7.5 Simulação | nada | ~1 min | ~1 min | — |
 | 7.6 Configuração externa | 4 classes, 41 linhas | **~9 min 30 s, não cabe** | ~9 min 30 s | 208 passam |
-| 7.7 CANCELADO | 1 classe criada, 4 alteradas, 1 teste | **~5 min 25 s** | ~5 min 30 s | 209 passam |
+| 7.7 CANCELADO | 1 classe criada, 4 alteradas, 1 teste | **~5 min 55 s** | ~5 min 30 s | 209 passam |
 | 7.8 Troca de assinatura | nada | ~1 min | ~1 min | — |
 | 7.9 Peso mínimo | o `InterpretadorDeLinha` | ~2 min 25 s | ~2 min | 208 passam |
 | 7.10 Sobretaxa de 8% | o `Modal` | ~2 min | ~2 min | **13 falham, e é o esperado** |
@@ -58,6 +65,8 @@ Na defesa, o professor escolhe o cenário, então vale cada um passar também pe
 O que mudou desde a 7.13:
 - **7.1:** as seis constantes do PR #167 levam o ferroviário digitado do zero a ~5 min 10 s. Duplicando o
   `Rodoviario`, as constantes e os seis métodos já vêm prontos, e só os valores mudam.
+- **7.7:** o teste mínimo passou a conferir a mensagem do cliente, como pede o passo 6 da 7.7. São três linhas a
+  mais, e o teste vai de 90 s para 120 s na conta.
 - **7.9:** o motivo entra como constante, como os outros seis (9.3.7).
 
 ## 4. Os cenários
@@ -168,8 +177,8 @@ public class AlertaSmsPorRegiao implements InteressadoEmPosicao {
 }
 ```
 
-5. Teste mínimo, com uma posição fora e outra dentro. O mais curto é escrevê-lo no `TransporteTest`, que já tem o
-   `novoTransporte()` (encomenda de exemplo da 8.6):
+5. Teste mínimo, com uma posição fora e outra dentro, no `TransporteTest`, que já tem o `novoTransporte()` (encomenda
+   de exemplo da 8.6). O `import` do `AlertaSmsPorRegiao` sai pelo Alt+Enter:
    ```java
    @Test
    public void alertaMandaSmsAoEntrarNaRegiao() {
@@ -177,14 +186,19 @@ public class AlertaSmsPorRegiao implements InteressadoEmPosicao {
        AlertaSmsPorRegiao alerta = new AlertaSmsPorRegiao(-24, -23, -47, -46);
        transporte.adicionarInteressadoEmPosicao(alerta);
 
-       transporte.atualizarPosicao(-10, -40);
+       assertTrue(transporte.atualizarPosicao(-10, -40));
        assertEquals(0, alerta.getMensagens().size());
 
-       transporte.atualizarPosicao(-23.5, -46.6);
+       assertTrue(transporte.atualizarPosicao(-23.5, -46.6));
        assertEquals(1, alerta.getMensagens().size());
    }
    ```
-   No ensaio, o teste rodou numa classe `AlertaSmsPorRegiaoTest` própria e passou, junto com os 208.
+   O `atualizarPosicao` devolve `boolean` e pode recusar a posição, então o teste confere o retorno (`/padrao-codigo`,
+   bug 2). Passa junto com os 208.
+
+   **Por que no `TransporteTest`:** o Documento (7.4, "Testes") prevê um `AlertaSmsPorRegiaoTest` próprio, com os dez
+   casos da lista. Na defesa, o teste fica no `TransporteTest` só para caber nos 5 minutos: lá o `novoTransporte()` e os
+   `import`s do JUnit já existem. Os outros casos entrariam depois, na classe própria.
 
 **Para explicar:**
 - o `aviso.getPosicao()` nunca chega `null` aqui, porque o transporte só avisa a posição depois de gravá-la;
@@ -279,23 +293,32 @@ Sem o arquivo, o `RODO` sai `codigo inexistente`. Os 208 testes passam.
        return this.aplicarTransicao(this.status.cancelar());
    }
    ```
-5. Teste mínimo no `TransporteTest`, com o `novoTransporte()`:
+5. Teste mínimo no `TransporteTest`, com o `novoTransporte()`. Ele confere o que o passo 6 da 7.7 no Documento pede: o
+   `true`, o nome `CANCELADO` e a mensagem do cliente. O `Cliente` já é importado no `TransporteTest`.
    ```java
    @Test
    public void cancelarEmAguardandoEAceito() {
        Transporte transporte = this.novoTransporte();
+       Cliente cliente = new Cliente();
+       transporte.adicionarInteressadoEmStatus(cliente);
+
        assertTrue(transporte.cancelar());
        assertEquals("CANCELADO", transporte.getStatus().getNome());
+       assertEquals("Encomenda 1: status CANCELADO", cliente.getMensagens().get(0));
        assertFalse(transporte.iniciarTransito());
    }
    ```
-   No ensaio, o teste também conferiu a mensagem do cliente, `Encomenda 1: status CANCELADO`, e o
-   `trocarPerfil(...)` devolvendo `false`. Passou, junto com os 208.
+   Passa junto com os 208. Os outros casos da 7.7 ("Testes": `EM_TRANSITO`, `ENTREGUE`, cancelar de novo,
+   `trocarPerfil(...)`, a central e a auditoria) ficam fora dos 5 minutos.
 
 **Para explicar:**
 - o `Entregue` e o `Cancelado` herdam o `cancelar()` que devolve `this`, então cancelar depois da entrega, ou cancelar
   duas vezes, é rejeitado sem código novo;
 - a auditoria não soma, porque o `Cancelado` herda o `contaParaAuditoria()` padrão.
+
+**Atenção ao tempo:** com o cliente no teste, a estimativa passa de 5 min. O que mais pesa são as quatro classes
+alteradas. Se apertar, escreva o teste sem as linhas do cliente e explique que a mensagem sai pelo `getNome()`, sem
+mudar o `Cliente`.
 
 ### 7.9 Peso mínimo
 
