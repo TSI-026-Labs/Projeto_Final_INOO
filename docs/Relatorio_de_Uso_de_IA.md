@@ -7,7 +7,7 @@ Alexandre Elson Costa Santana Santos · Liliane Perim Vigetta · Murilo Leandro 
 
 **Ferramenta:** Claude Code (Anthropic), no VS Code e no terminal, usado pelos três integrantes nas duas etapas (de
 06/11 a 04/12). **Fonte:** `docs/relatorio_ia_notas.md`, onde cada caso foi anotado no dia em que aconteceu. Até 03/12
-foram 116 erros e 32 rejeições, a maioria de processo (git, datas, comandos). Aqui estão os casos de projeto e código.
+foram 120 erros e 32 rejeições, a maioria de processo (git, datas, comandos). Aqui estão os casos de projeto e código.
 
 ## 1. Como o projeto foi descrito à IA
 
