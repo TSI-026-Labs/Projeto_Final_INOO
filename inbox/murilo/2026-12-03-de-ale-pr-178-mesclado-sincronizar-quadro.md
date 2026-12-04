@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -22,3 +22,4 @@ Mesclei o PR #178 (T46) na `dev`. Rode o `/sincronizar-quadro` para o quadro mos
 
 ## Resposta
 
+Feito (Murilo, 2026-12-03). O `/sincronizar-quadro` manual das 02:49 UTC de 04/12 registrou o PR #178 mergeado (entrada `s-202612040249`). O T46 já estava em "Concluído" no quadro, movido por você antes da sincronização. Pelo seu recado, o T46 só fecha quando os três preencherem a tabela da seção 7 do roteiro: se for para seguir isso, o cartão precisa voltar à mão, porque a skill não tira cartão de "Concluído". A minha linha da seção 7 fica para depois de ler o roteiro.
