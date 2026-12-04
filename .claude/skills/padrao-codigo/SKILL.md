@@ -237,8 +237,9 @@ O código dos slides é didático. Nestes pontos, o LogiTech **não** segue o sl
   ficam dentro de `try/catch (NumberFormatException e)` na camada de entrada (bug 15); `trim` e padronização dos campos
   uma vez só, na entrada (bug 22).
 - Relatório em uma passagem O(n); acumulador soma com `+=` (bug 1).
-- **Em aberto com o professor** (não usar até a resposta): `final` em método (Documento 2.1.1) e `BigDecimal` com
-  `RoundingMode.HALF_UP` (2.1.2). O JUnit (8.1) já foi avisado ao professor (Murilo, T21).
+- **Em aberto com o professor** (não usar até a resposta): `final` em método (Documento 2.1.1). O `BigDecimal` com
+  `RoundingMode.HALF_UP` (2.1.2) é usado por decisão do grupo (Documento 9.3.9). O JUnit (8.1) já foi avisado ao
+  professor (Murilo, T21).
 
 ## Testes
 
