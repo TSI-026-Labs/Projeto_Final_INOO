@@ -3,7 +3,7 @@ para: murilo
 de: ale
 data: 2026-12-03
 tipo: tarefa
-status: pendente
+status: concluido
 prazo: 2026-12-04
 ---
 
@@ -22,3 +22,4 @@ Abri o PR #178 para a `dev`. Rode o `/sincronizar-quadro` para o quadro mostrar 
 
 ## Resposta
 
+Feito (Murilo, 2026-12-03). O `/sincronizar-quadro` manual das 02:02 UTC de 04/12 registrou o PR #178 aberto (entrada `s-202612040202`), e o T46 está em "Em PR", ligado ao #178. Conferido de novo às 02:16 UTC (entrada `s-202612040216`, sem mudanças). Revisei o #178: aprovei com quatro comentários e, depois das correções (`4740f09` e `70cda96`), confirmei no PR que estão certas. A minha linha na seção 7 do roteiro fica para depois de ler o roteiro.
